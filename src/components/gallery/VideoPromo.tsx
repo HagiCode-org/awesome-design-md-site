@@ -1,23 +1,18 @@
-import { localeCopy, type SupportedLocale } from '@/config/site';
-import { getExternalLinkRel } from '@/lib/link-policy';
-import {
-  getHomepageFallbackProvider,
-  getVideoEmbedUrl,
-  type VideoProvider,
-  type VideoShowcaseItem,
-} from '@/components/gallery/video-promo-model';
+import { localeCopy, type SupportedLocale } from '@/config/site'
+import { getExternalLinkRel } from '@/lib/link-policy'
+import { getHomepageFallbackProvider, getVideoEmbedUrl, type VideoProvider, type VideoShowcaseItem } from '@/components/gallery/video-promo-model'
 
 interface Props {
-  locale: SupportedLocale;
+  locale: SupportedLocale
 }
 
 export default function VideoPromo({ locale }: Props) {
-  const copy = localeCopy[locale].home;
-  const featuredProvider = getHomepageFallbackProvider(locale);
-  const providers: VideoProvider[] = [featuredProvider, featuredProvider === 'youtube' ? 'bilibili' : 'youtube'];
-  const videos = copy.videoPromoProviders as Record<VideoProvider, Omit<VideoShowcaseItem, 'provider'>>;
-  const featuredVideo: VideoShowcaseItem = { provider: featuredProvider, ...videos[featuredProvider] };
-  const alternateVideo: VideoShowcaseItem = { provider: providers[1], ...videos[providers[1]] };
+  const copy = localeCopy[locale].home
+  const featuredProvider = getHomepageFallbackProvider(locale)
+  const providers: VideoProvider[] = [featuredProvider, featuredProvider === 'youtube' ? 'bilibili' : 'youtube']
+  const videos = copy.videoPromoProviders as Record<VideoProvider, Omit<VideoShowcaseItem, 'provider'>>
+  const featuredVideo: VideoShowcaseItem = { provider: featuredProvider, ...videos[featuredProvider] }
+  const alternateVideo: VideoShowcaseItem = { provider: providers[1], ...videos[providers[1]] }
 
   return (
     <section className="gallery-video-promo" aria-labelledby="gallery-video-promo-title">
@@ -47,5 +42,5 @@ export default function VideoPromo({ locale }: Props) {
         {alternateVideo.ctaLabel}
       </a>
     </section>
-  );
+  )
 }

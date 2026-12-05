@@ -1,14 +1,10 @@
-import type { APIContext } from 'astro';
-import {
-  getAwesomeDesignCatalog,
-  loadPublishedPreviewHtml,
-  type PreviewVariant,
-} from '@/lib/content/awesomeDesignCatalog';
+import type { APIContext } from 'astro'
+import { getAwesomeDesignCatalog, loadPublishedPreviewHtml, type PreviewVariant } from '@/lib/content/awesomeDesignCatalog'
 
-export const prerender = true;
+export const prerender = true
 
 export async function getStaticPaths() {
-  const catalog = await getAwesomeDesignCatalog();
+  const catalog = await getAwesomeDesignCatalog()
 
   return catalog.entries.flatMap((entry) =>
     (['light', 'dark'] as const).map((variant) => ({
@@ -17,27 +13,27 @@ export async function getStaticPaths() {
         variant,
       },
     })),
-  );
+  )
 }
 
 export async function GET({ params }: APIContext) {
-  const slug = params.slug;
-  const variant = params.variant;
+  const slug = params.slug
+  const variant = params.variant
 
   if (!slug || (variant !== 'light' && variant !== 'dark')) {
-    return new Response('Not found', { status: 404 });
+    return new Response('Not found', { status: 404 })
   }
 
   try {
-    const html = await loadPublishedPreviewHtml(slug, variant as PreviewVariant);
+    const html = await loadPublishedPreviewHtml(slug, variant as PreviewVariant)
 
     return new Response(html, {
       headers: {
         'Content-Type': 'text/html; charset=utf-8',
         'Cache-Control': 'public, max-age=3600',
       },
-    });
+    })
   } catch {
-    return new Response('Not found', { status: 404 });
+    return new Response('Not found', { status: 404 })
   }
 }

@@ -1,70 +1,62 @@
-import {
-  defaultLocale,
-  getLocaleResources,
-  getRouteLocaleMetadata,
-  interpolate,
-  isSupportedLocale,
-  supportedLocales,
-  type SupportedLocale,
-} from '@/i18n';
+import { defaultLocale, getLocaleResources, getRouteLocaleMetadata, interpolate, isSupportedLocale, supportedLocales, type SupportedLocale } from '@/i18n'
 
-export { defaultLocale, supportedLocales };
-export type { SupportedLocale };
+export { defaultLocale, supportedLocales }
+export type { SupportedLocale }
 
 export interface NavItem {
-  label: string;
-  href: string;
-  description?: string;
-  shortLabel?: string;
-  group?: 'primary' | 'repo';
+  label: string
+  href: string
+  description?: string
+  shortLabel?: string
+  group?: 'primary' | 'repo'
 }
 
 export interface MetricItem {
-  value: string;
-  label: string;
+  value: string
+  label: string
 }
 
 export interface HomeContent {
-  lang: SupportedLocale;
-  title: string;
-  description: string;
-  eyebrow: string;
-  heroTitle: string;
-  heroLead: string;
-  heroNote: string;
-  primaryCtaLabel: string;
-  primaryCtaHref: string;
-  secondaryCtaLabel: string;
-  secondaryCtaHref: string;
-  nav: NavItem[];
-  metrics: MetricItem[];
+  lang: SupportedLocale
+  title: string
+  description: string
+  eyebrow: string
+  heroTitle: string
+  heroLead: string
+  heroNote: string
+  primaryCtaLabel: string
+  primaryCtaHref: string
+  secondaryCtaLabel: string
+  secondaryCtaHref: string
+  nav: NavItem[]
+  metrics: MetricItem[]
 }
 
 export interface LanguageLink extends NavItem {
-  locale: SupportedLocale;
-  hreflang: string;
-  htmlLang: string;
+  locale: SupportedLocale
+  hreflang: string
+  htmlLang: string
 }
 
 export interface HeroReadmeExcerpt {
-  excerpt: string;
-  translation: string;
+  excerpt: string
+  translation: string
 }
 
 export interface LocaleCopy {
-  chrome: ReturnType<typeof getLocaleResources>['chrome'];
-  common: ReturnType<typeof getLocaleResources>['common'];
-  home: ReturnType<typeof getLocaleResources>['gallery']['home'];
-  card: ReturnType<typeof getLocaleResources>['gallery']['card'];
-  search: ReturnType<typeof getLocaleResources>['gallery']['search'];
-  detail: ReturnType<typeof getLocaleResources>['gallery']['detail'];
-  preview: ReturnType<typeof getLocaleResources>['gallery']['preview'];
-  documents: ReturnType<typeof getLocaleResources>['gallery']['documents'];
-  adjacent: ReturnType<typeof getLocaleResources>['gallery']['adjacent'];
+  chrome: ReturnType<typeof getLocaleResources>['chrome']
+  common: ReturnType<typeof getLocaleResources>['common']
+  home: ReturnType<typeof getLocaleResources>['gallery']['home']
+  card: ReturnType<typeof getLocaleResources>['gallery']['card']
+  search: ReturnType<typeof getLocaleResources>['gallery']['search']
+  detail: ReturnType<typeof getLocaleResources>['gallery']['detail']
+  preview: ReturnType<typeof getLocaleResources>['gallery']['preview']
+  documents: ReturnType<typeof getLocaleResources>['gallery']['documents']
+  adjacent: ReturnType<typeof getLocaleResources>['gallery']['adjacent']
 }
 
 function buildLocaleCopy(locale: SupportedLocale): LocaleCopy {
-  const resources = getLocaleResources(locale);
+  const resources = getLocaleResources(locale)
 
   return {
     chrome: resources.chrome,
@@ -76,46 +68,44 @@ function buildLocaleCopy(locale: SupportedLocale): LocaleCopy {
     preview: resources.gallery.preview,
     documents: resources.gallery.documents,
     adjacent: resources.gallery.adjacent,
-  };
+  }
 }
 
-export const localeCopy = Object.fromEntries(
-  supportedLocales.map((locale) => [locale, buildLocaleCopy(locale)]),
-) as Record<SupportedLocale, LocaleCopy>;
+export const localeCopy = Object.fromEntries(supportedLocales.map((locale) => [locale, buildLocaleCopy(locale)])) as Record<SupportedLocale, LocaleCopy>
 
 export function getSiteMeta(locale: SupportedLocale) {
-  return getLocaleResources(locale).common.site;
+  return getLocaleResources(locale).common.site
 }
 
-export const siteMeta = getSiteMeta(defaultLocale);
+export const siteMeta = getSiteMeta(defaultLocale)
 
 export function resolveSupportedLocale(locale: string | null | undefined): SupportedLocale {
   if (locale && isSupportedLocale(locale)) {
-    return locale;
+    return locale
   }
 
-  const normalized = locale?.toLowerCase() ?? '';
+  const normalized = locale?.toLowerCase() ?? ''
   if (normalized.startsWith('zh-hant') || normalized.startsWith('zh-tw') || normalized.startsWith('zh-hk')) {
-    return 'zh-Hant';
+    return 'zh-Hant'
   }
 
   if (normalized.startsWith('zh')) {
-    return 'zh-CN';
+    return 'zh-CN'
   }
 
-  if (normalized.startsWith('ja')) return 'ja-JP';
-  if (normalized.startsWith('ko')) return 'ko-KR';
-  if (normalized.startsWith('de')) return 'de-DE';
-  if (normalized.startsWith('fr')) return 'fr-FR';
-  if (normalized.startsWith('es')) return 'es-ES';
-  if (normalized.startsWith('pt')) return 'pt-BR';
-  if (normalized.startsWith('ru')) return 'ru-RU';
+  if (normalized.startsWith('ja')) return 'ja-JP'
+  if (normalized.startsWith('ko')) return 'ko-KR'
+  if (normalized.startsWith('de')) return 'de-DE'
+  if (normalized.startsWith('fr')) return 'fr-FR'
+  if (normalized.startsWith('es')) return 'es-ES'
+  if (normalized.startsWith('pt')) return 'pt-BR'
+  if (normalized.startsWith('ru')) return 'ru-RU'
 
-  return defaultLocale;
+  return defaultLocale
 }
 
 export function getGalleryNav(locale: SupportedLocale): NavItem[] {
-  const chrome = localeCopy[locale].chrome;
+  const chrome = localeCopy[locale].chrome
 
   return [
     {
@@ -134,12 +124,12 @@ export function getGalleryNav(locale: SupportedLocale): NavItem[] {
       href: siteMeta.sourceRepository,
       group: 'repo',
     },
-  ];
+  ]
 }
 
 export function getLanguageLinks(currentPath: string): LanguageLink[] {
   return supportedLocales.map((locale) => {
-    const metadata = getRouteLocaleMetadata(locale);
+    const metadata = getRouteLocaleMetadata(locale)
 
     return {
       label: metadata.label,
@@ -148,104 +138,95 @@ export function getLanguageLinks(currentPath: string): LanguageLink[] {
       locale,
       hreflang: metadata.hreflang,
       htmlLang: metadata.htmlLang,
-    };
-  });
+    }
+  })
 }
 
 export function getLocaleHomePath(locale: SupportedLocale): string {
-  return locale === defaultLocale ? '/' : `/${locale}/`;
+  return locale === defaultLocale ? '/' : `/${locale}/`
 }
 
 export function toLocalePath(currentPath: string, locale: SupportedLocale): string {
-  const basePath = stripLocalePrefix(normalizeInternalPath(currentPath));
+  const basePath = stripLocalePrefix(normalizeInternalPath(currentPath))
 
   if (locale === defaultLocale) {
-    return basePath;
+    return basePath
   }
 
-  return basePath === '/' ? `/${locale}/` : `/${locale}${basePath}`;
+  return basePath === '/' ? `/${locale}/` : `/${locale}${basePath}`
 }
 
 export function stripLocalePrefix(path: string): string {
-  const normalized = normalizeInternalPath(path);
+  const normalized = normalizeInternalPath(path)
 
   if (normalized === `/${defaultLocale}` || normalized.startsWith(`/${defaultLocale}/`)) {
-    return normalized === `/${defaultLocale}` ? '/' : normalized.slice(`/${defaultLocale}`.length) || '/';
+    return normalized === `/${defaultLocale}` ? '/' : normalized.slice(`/${defaultLocale}`.length) || '/'
   }
 
   for (const locale of supportedLocales) {
-    if (locale === defaultLocale) continue;
-    const prefix = `/${locale}`;
+    if (locale === defaultLocale) continue
+    const prefix = `/${locale}`
 
     if (normalized === prefix) {
-      return '/';
+      return '/'
     }
 
     if (normalized.startsWith(`${prefix}/`)) {
-      return normalized.slice(prefix.length) || '/';
+      return normalized.slice(prefix.length) || '/'
     }
   }
 
-  return normalized;
+  return normalized
 }
 
 export function getHomeDescription(locale: SupportedLocale, count: number): string {
-  const templates = getLocaleResources(locale).common.homeDescription;
-  const template = count > 0 ? templates.indexed : templates.empty;
+  const templates = getLocaleResources(locale).common.homeDescription
+  const template = count > 0 ? templates.indexed : templates.empty
 
-  return interpolate(template, { count });
+  return interpolate(template, { count })
 }
 
 export function getDetailDescription(locale: SupportedLocale, title: string): string {
-  return interpolate(getLocaleResources(locale).common.detailDescription, { title });
+  return interpolate(getLocaleResources(locale).common.detailDescription, { title })
 }
 
 export function getSearchSummary(locale: SupportedLocale, query: string, count: number): string {
-  const searchCopy = getLocaleResources(locale).gallery.search;
-  const trimmedQuery = query.trim();
-  const hasQuery = trimmedQuery.length > 0;
-  const noun = hasQuery
-    ? count === 1
-      ? searchCopy.resultNounSingular
-      : searchCopy.resultNounPlural
-    : count === 1
-      ? searchCopy.indexedNounSingular
-      : searchCopy.indexedNounPlural;
-  const template = hasQuery ? searchCopy.summaryResults : searchCopy.summaryIndexed;
+  const searchCopy = getLocaleResources(locale).gallery.search
+  const trimmedQuery = query.trim()
+  const hasQuery = trimmedQuery.length > 0
+  const noun = hasQuery ? (count === 1 ? searchCopy.resultNounSingular : searchCopy.resultNounPlural) : count === 1 ? searchCopy.indexedNounSingular : searchCopy.indexedNounPlural
+  const template = hasQuery ? searchCopy.summaryResults : searchCopy.summaryIndexed
 
   return interpolate(template, {
     count,
     noun,
     query: trimmedQuery,
-  });
+  })
 }
 
 export function getSeoLocaleMetadata(locale: SupportedLocale) {
-  return getRouteLocaleMetadata(locale);
+  return getRouteLocaleMetadata(locale)
 }
 
 export function getAlternateOgLocales(locale: SupportedLocale): string[] {
-  const currentOgLocale = getRouteLocaleMetadata(locale).ogLocale;
+  const currentOgLocale = getRouteLocaleMetadata(locale).ogLocale
 
-  return supportedLocales
-    .map((item) => getRouteLocaleMetadata(item).ogLocale)
-    .filter((ogLocale) => ogLocale !== currentOgLocale);
+  return supportedLocales.map((item) => getRouteLocaleMetadata(item).ogLocale).filter((ogLocale) => ogLocale !== currentOgLocale)
 }
 
 export function toAbsoluteSiteUrl(path: string, site?: URL | string): string {
-  const siteUrl =
-    typeof site === 'string' ? new URL(site) : site ?? new URL('https://design.hagicode.com');
-  return new URL(path, siteUrl).toString();
+  const siteUrl = typeof site === 'string' ? new URL(site) : (site ?? new URL('https://design.hagicode.com'))
+  return new URL(path, siteUrl).toString()
 }
 
 function normalizeInternalPath(path: string): string {
   if (!path) {
-    return '/';
+    return '/'
   }
 
   if (path.startsWith('http://') || path.startsWith('https://')) {
-    return new URL(path).pathname || '/';
+    return new URL(path).pathname || '/'
   }
 
-  return path.startsWith('/') ? path : `/${path}`;
+  return path.startsWith('/') ? path : `/${path}`
 }

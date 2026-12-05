@@ -1,9 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import {
-  initializePreviewSwitchers,
-  selectPreviewImage,
-  type PreviewImages,
-} from '@/components/gallery/preview-switcher';
+import { afterEach, beforeEach, describe, expect, it } from 'vite-plus/test'
+import { initializePreviewSwitchers, selectPreviewImage, type PreviewImages } from '@/components/gallery/preview-switcher'
 
 function imageSet(name: string) {
   return {
@@ -11,20 +7,26 @@ function imageSet(name: string) {
     tablet: { url: `/preview-images/x/${name}-tablet.avif`, width: 820, height: 6000 },
     mobile: { url: `/preview-images/x/${name}-mobile.avif`, width: 390, height: 8000 },
     thumb: { url: `/preview-images/x/${name}-thumb.avif`, width: 780, height: 1131 },
-  };
+  }
 }
 
 function imagesFor(dedicatedDark: boolean): PreviewImages {
-  const light = imageSet('light');
+  const light = imageSet('light')
 
-  return { light, dark: dedicatedDark ? imageSet('dark') : light };
+  return { light, dark: dedicatedDark ? imageSet('dark') : light }
 }
 
-const labels = JSON.stringify({ light: 'Light', dark: 'Dark', fit: 'Fit', tablet: 'Tablet', mobile: 'Mobile' });
+const labels = JSON.stringify({
+  light: 'Light',
+  dark: 'Dark',
+  fit: 'Fit',
+  tablet: 'Tablet',
+  mobile: 'Mobile',
+})
 
 function mount(theme: 'light' | 'dark', dedicatedDark = true) {
-  document.documentElement.dataset.theme = theme;
-  const images = imagesFor(dedicatedDark);
+  document.documentElement.dataset.theme = theme
+  const images = imagesFor(dedicatedDark)
   document.body.innerHTML = `
     <section data-preview-switcher data-light-url="/previews/x/light.html" data-dark-url="/previews/x/dark.html"
       data-images='${JSON.stringify(images)}' data-alt-template="X {{variant}} preview, {{viewport}}" data-labels='${labels}'>
@@ -40,114 +42,108 @@ function mount(theme: 'light' | 'dark', dedicatedDark = true) {
       </div>
       <output data-preview-width></output>
     </section>
-  `;
+  `
 }
 
 function image() {
-  return document.querySelector<HTMLImageElement>('[data-preview-image]');
+  return document.querySelector<HTMLImageElement>('[data-preview-image]')
 }
 
 function stage() {
-  return document.querySelector<HTMLElement>('[data-preview-stage]');
+  return document.querySelector<HTMLElement>('[data-preview-stage]')
 }
 
 describe('selectPreviewImage', () => {
   it('chooses the image by theme and viewport, without any URL building', () => {
-    const images = imagesFor(true);
+    const images = imagesFor(true)
 
-    expect(selectPreviewImage(images, 'dark', 'tablet').url).toBe('/preview-images/x/dark-tablet.avif');
-    expect(selectPreviewImage(images, 'light', 'mobile').width).toBe(390);
-  });
-});
+    expect(selectPreviewImage(images, 'dark', 'tablet').url).toBe('/preview-images/x/dark-tablet.avif')
+    expect(selectPreviewImage(images, 'light', 'mobile').width).toBe(390)
+  })
+})
 
 describe('initializePreviewSwitchers', () => {
   beforeEach(() => {
-    document.documentElement.dataset.theme = 'light';
-  });
+    document.documentElement.dataset.theme = 'light'
+  })
 
   afterEach(() => {
-    document.body.innerHTML = '';
-  });
+    document.body.innerHTML = ''
+  })
 
   it('loads the image that matches the site theme and points the open link at the live page', () => {
-    mount('dark');
-    initializePreviewSwitchers();
+    mount('dark')
+    initializePreviewSwitchers()
 
-    expect(image()?.getAttribute('src')).toBe('/preview-images/x/dark-fit.avif');
-    expect(document.querySelector<HTMLAnchorElement>('[data-preview-open]')?.getAttribute('href')).toBe(
-      '/previews/x/dark.html',
-    );
-    expect(document.querySelector<HTMLAnchorElement>('[data-preview-live]')?.getAttribute('href')).toBe(
-      '/previews/x/dark.html',
-    );
-    expect(document.querySelector('[data-preview-variant="dark"]')?.getAttribute('aria-pressed')).toBe('true');
-    expect(document.querySelector('[data-preview-variant="light"]')?.getAttribute('aria-pressed')).toBe('false');
-  });
+    expect(image()?.getAttribute('src')).toBe('/preview-images/x/dark-fit.avif')
+    expect(document.querySelector<HTMLAnchorElement>('[data-preview-open]')?.getAttribute('href')).toBe('/previews/x/dark.html')
+    expect(document.querySelector<HTMLAnchorElement>('[data-preview-live]')?.getAttribute('href')).toBe('/previews/x/dark.html')
+    expect(document.querySelector('[data-preview-variant="dark"]')?.getAttribute('aria-pressed')).toBe('true')
+    expect(document.querySelector('[data-preview-variant="light"]')?.getAttribute('aria-pressed')).toBe('false')
+  })
 
   it('marks the stage loading until the image reports it has loaded', () => {
-    mount('light');
-    initializePreviewSwitchers();
+    mount('light')
+    initializePreviewSwitchers()
 
-    expect(stage()?.dataset.state).toBe('loading');
-    expect(stage()?.getAttribute('aria-busy')).toBe('true');
+    expect(stage()?.dataset.state).toBe('loading')
+    expect(stage()?.getAttribute('aria-busy')).toBe('true')
 
-    image()?.dispatchEvent(new Event('load'));
+    image()?.dispatchEvent(new Event('load'))
 
-    expect(stage()?.dataset.state).toBe('ready');
-    expect(stage()?.hasAttribute('aria-busy')).toBe(false);
-  });
+    expect(stage()?.dataset.state).toBe('ready')
+    expect(stage()?.hasAttribute('aria-busy')).toBe(false)
+  })
 
   it('shows the message and the live link when the image fails to load', () => {
-    mount('light');
-    initializePreviewSwitchers();
+    mount('light')
+    initializePreviewSwitchers()
 
-    image()?.dispatchEvent(new Event('error'));
+    image()?.dispatchEvent(new Event('error'))
 
-    expect(stage()?.dataset.state).toBe('error');
-    expect(image()?.hidden).toBe(true);
-    expect(document.querySelector<HTMLElement>('[data-preview-error]')?.hidden).toBe(false);
-  });
+    expect(stage()?.dataset.state).toBe('error')
+    expect(image()?.hidden).toBe(true)
+    expect(document.querySelector<HTMLElement>('[data-preview-error]')?.hidden).toBe(false)
+  })
 
   it('switches the viewport to the matching render and width, without leaving the variant', () => {
-    mount('light');
-    initializePreviewSwitchers();
-    image()?.dispatchEvent(new Event('load'));
+    mount('light')
+    initializePreviewSwitchers()
+    image()?.dispatchEvent(new Event('load'))
 
-    const root = document.querySelector<HTMLElement>('[data-preview-switcher]');
-    expect(root?.dataset.viewport).toBe('fit');
+    const root = document.querySelector<HTMLElement>('[data-preview-switcher]')
+    expect(root?.dataset.viewport).toBe('fit')
 
-    document.querySelector<HTMLElement>('[data-preview-viewport="mobile"]')?.click();
+    document.querySelector<HTMLElement>('[data-preview-viewport="mobile"]')?.click()
 
-    expect(root?.dataset.viewport).toBe('mobile');
-    expect(image()?.getAttribute('src')).toBe('/preview-images/x/light-mobile.avif');
-    expect(image()?.getAttribute('width')).toBe('390');
-    expect(image()?.alt).toBe('X Light preview, Mobile');
-    expect(stage()?.dataset.state).toBe('loading');
-    expect(document.querySelector('[data-preview-viewport="mobile"]')?.getAttribute('aria-pressed')).toBe('true');
-    expect(document.querySelector('[data-preview-viewport="fit"]')?.getAttribute('aria-pressed')).toBe('false');
-  });
+    expect(root?.dataset.viewport).toBe('mobile')
+    expect(image()?.getAttribute('src')).toBe('/preview-images/x/light-mobile.avif')
+    expect(image()?.getAttribute('width')).toBe('390')
+    expect(image()?.alt).toBe('X Light preview, Mobile')
+    expect(stage()?.dataset.state).toBe('loading')
+    expect(document.querySelector('[data-preview-viewport="mobile"]')?.getAttribute('aria-pressed')).toBe('true')
+    expect(document.querySelector('[data-preview-viewport="fit"]')?.getAttribute('aria-pressed')).toBe('false')
+  })
 
   it('switches to the dark image in place when the variant changes', () => {
-    mount('light');
-    initializePreviewSwitchers();
+    mount('light')
+    initializePreviewSwitchers()
 
-    document.querySelector<HTMLElement>('[data-preview-variant="dark"]')?.click();
+    document.querySelector<HTMLElement>('[data-preview-variant="dark"]')?.click()
 
-    expect(image()?.getAttribute('src')).toBe('/preview-images/x/dark-fit.avif');
-    expect(document.querySelector<HTMLAnchorElement>('[data-preview-open]')?.getAttribute('href')).toBe(
-      '/previews/x/dark.html',
-    );
-  });
+    expect(image()?.getAttribute('src')).toBe('/preview-images/x/dark-fit.avif')
+    expect(document.querySelector<HTMLAnchorElement>('[data-preview-open]')?.getAttribute('href')).toBe('/previews/x/dark.html')
+  })
 
   it('keeps the loaded image when dark falls back to the light set', () => {
-    mount('light', false);
-    initializePreviewSwitchers();
-    image()?.dispatchEvent(new Event('load'));
+    mount('light', false)
+    initializePreviewSwitchers()
+    image()?.dispatchEvent(new Event('load'))
 
-    document.querySelector<HTMLElement>('[data-preview-variant="dark"]')?.click();
+    document.querySelector<HTMLElement>('[data-preview-variant="dark"]')?.click()
 
-    expect(image()?.getAttribute('src')).toBe('/preview-images/x/light-fit.avif');
-    expect(stage()?.dataset.state).toBe('ready');
-    expect(document.querySelector('[data-preview-variant="dark"]')?.getAttribute('aria-pressed')).toBe('true');
-  });
-});
+    expect(image()?.getAttribute('src')).toBe('/preview-images/x/light-fit.avif')
+    expect(stage()?.dataset.state).toBe('ready')
+    expect(document.querySelector('[data-preview-variant="dark"]')?.getAttribute('aria-pressed')).toBe('true')
+  })
+})

@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.16.1",
   "scripts": {
     "dev": "pnpm run prepare:i18n && astro dev --host 0.0.0.0 --port ${PORT_WEBSITE:-4321}",
     "start": "pnpm run prepare:i18n && astro dev --host 0.0.0.0",
@@ -22,7 +21,7 @@
     "i18n:generate": "node ./scripts/generate-i18n-resources.mjs",
     "prepare:i18n": "pnpm run i18n:generate",
     "i18n:check": "pnpm run i18n:audit && pnpm run i18n:doctor && pnpm run prepare:i18n && node ./scripts/generate-i18n-resources.mjs --check",
-    "test": "pnpm run prepare:i18n && vitest run",
+    "test": "pnpm run prepare:i18n && vp test run",
     "typecheck": "export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=8192\"; pnpm run prepare:i18n && astro check",
     "clean": "rm -rf .astro dist",
     "check:registry": "node scripts/check-registry-neutrality.mjs",
@@ -59,10 +58,11 @@
     "playwright": "1.63.0",
     "sharp": "0.35.5",
     "typescript": "~6.0.3",
-    "vitest": "^5.0.5"
+    "vite-plus": "catalog:"
   },
   "engines": {
     "node": ">=24.0.0",
     "pnpm": ">=12.16.1"
-  }
+  },
+  "packageManager": "pnpm@12.16.1"
 }

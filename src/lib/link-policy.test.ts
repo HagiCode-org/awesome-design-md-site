@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test'
 
-import { getExternalLinkRel, isFirstPartyHref } from './link-policy';
+import { getExternalLinkRel, isFirstPartyHref } from './link-policy'
 
 describe('first-party link policy', () => {
   it.each([
@@ -11,9 +11,9 @@ describe('first-party link policy', () => {
     'https://github.com/hagicode-org/site/issues',
     '/design/',
   ])('classifies %s as first-party', (href) => {
-    expect(isFirstPartyHref(href)).toBe(true);
-    expect(getExternalLinkRel(href)).toBe('noopener');
-  });
+    expect(isFirstPartyHref(href)).toBe(true)
+    expect(getExternalLinkRel(href)).toBe('noopener')
+  })
 
   it.each([
     'https://www.youtube.com/watch?v=AQ8oSTW6wNQ',
@@ -24,11 +24,11 @@ describe('first-party link policy', () => {
     'https://github.com/HagiCode-org-fake/site',
     '//evil.example/hagicode.com',
   ])('classifies %s as third-party', (href) => {
-    expect(isFirstPartyHref(href)).toBe(false);
-    expect(getExternalLinkRel(href)).toBe('noopener noreferrer');
-  });
+    expect(isFirstPartyHref(href)).toBe(false)
+    expect(getExternalLinkRel(href)).toBe('noopener noreferrer')
+  })
 
   it('treats a missing destination as third-party', () => {
-    expect(getExternalLinkRel(undefined)).toBe('noopener noreferrer');
-  });
-});
+    expect(getExternalLinkRel(undefined)).toBe('noopener noreferrer')
+  })
+})

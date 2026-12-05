@@ -1,8 +1,8 @@
-import type { HomeContent } from '@/config/site';
-import { getExternalLinkRel } from '@/lib/link-policy';
+import type { HomeContent } from '@/config/site'
+import { getExternalLinkRel } from '@/lib/link-policy'
 
 interface Props {
-  content: HomeContent;
+  content: HomeContent
 }
 
 export default function HeroPanel({ content }: Props) {
@@ -50,5 +50,5 @@ replace sample sections`}</code>
         </div>
       </div>
     </section>
-  );
+  )
 }

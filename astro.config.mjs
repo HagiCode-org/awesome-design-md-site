@@ -1,10 +1,10 @@
-import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
-import mdx from '@astrojs/mdx';
-import { hagilight } from '@hagicode/hagilight/integration';
+import { defineConfig } from 'astro/config'
+import react from '@astrojs/react'
+import mdx from '@astrojs/mdx'
+import { hagilight } from '@hagicode/hagilight/integration'
 
-const siteUrl = process.env.SITE_URL ?? 'https://design.hagicode.com';
-const supportedLocales = ['en', 'zh-CN', 'zh-Hant', 'ja-JP', 'ko-KR', 'de-DE', 'fr-FR', 'es-ES', 'pt-BR', 'ru-RU'];
+const siteUrl = process.env.SITE_URL ?? 'https://design.hagicode.com'
+const supportedLocales = ['en', 'zh-CN', 'zh-Hant', 'ja-JP', 'ko-KR', 'de-DE', 'fr-FR', 'es-ES', 'pt-BR', 'ru-RU']
 export default defineConfig({
   site: siteUrl,
   base: '/',
@@ -27,10 +27,6 @@ export default defineConfig({
       },
     },
   },
-  integrations: [
-    hagilight({ llms: { maxLinksPerSection: 60 } }),
-    react(),
-    mdx(),
-  ],
+  integrations: [hagilight({ llms: { maxLinksPerSection: 60 } }), react(), mdx()],
   scopedStyleStrategy: 'where',
-});
+})

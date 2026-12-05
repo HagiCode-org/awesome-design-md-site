@@ -1,18 +1,18 @@
-import React from 'react';
-import { gaEventAttributes } from '@hagicode/hagilight-core/analytics-events';
-import { localeCopy, type SupportedLocale } from '@/config/site';
-import VideoPromo from '@/components/gallery/VideoPromo';
-import { getExternalLinkRel } from '@/lib/link-policy';
+import React from 'react'
+import { gaEventAttributes } from '@hagicode/hagilight-core/analytics-events'
+import { localeCopy, type SupportedLocale } from '@/config/site'
+import VideoPromo from '@/components/gallery/VideoPromo'
+import { getExternalLinkRel } from '@/lib/link-policy'
 
 interface Props {
-  locale?: SupportedLocale;
+  locale?: SupportedLocale
 }
 
 // Click tracking: stable ids (never localized text) so reports can compare locales.
-const GA_LOCATION = 'design_showcase';
-const gaPrimary = gaEventAttributes({ category: 'navigation', label: 'showcasePrimary', location: GA_LOCATION });
-const gaLearnMore = gaEventAttributes({ category: 'navigation', label: 'showcaseLearnMore', location: GA_LOCATION });
-const gaStore = gaEventAttributes({ category: 'download', label: 'microsoftStore', location: GA_LOCATION });
+const GA_LOCATION = 'design_showcase'
+const gaPrimary = gaEventAttributes({ category: 'navigation', label: 'showcasePrimary', location: GA_LOCATION })
+const gaLearnMore = gaEventAttributes({ category: 'navigation', label: 'showcaseLearnMore', location: GA_LOCATION })
+const gaStore = gaEventAttributes({ category: 'download', label: 'microsoftStore', location: GA_LOCATION })
 
 const storeBadgeLanguages: Record<SupportedLocale, string> = {
   en: 'en-us',
@@ -25,11 +25,11 @@ const storeBadgeLanguages: Record<SupportedLocale, string> = {
   'es-ES': 'es',
   'pt-BR': 'pt-br',
   'ru-RU': 'ru',
-};
+}
 
 export default function HagiCodeShowcase({ locale = 'en' }: Props) {
-  const copy = localeCopy[locale].home;
-  const storeBadgeLanguage = storeBadgeLanguages[locale];
+  const copy = localeCopy[locale].home
+  const storeBadgeLanguage = storeBadgeLanguages[locale]
 
   return (
     <section className="gallery-showcase shell-panel" aria-label={copy.showcaseTitle}>
@@ -94,5 +94,5 @@ export default function HagiCodeShowcase({ locale = 'en' }: Props) {
 
       <VideoPromo locale={locale} />
     </section>
-  );
+  )
 }

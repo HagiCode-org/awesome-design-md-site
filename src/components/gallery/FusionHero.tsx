@@ -1,29 +1,29 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import { gaEventAttributes } from '@hagicode/hagilight-core/analytics-events';
-import { interpolate } from '@/i18n';
-import { localeCopy, type SupportedLocale } from '@/config/site';
-import { getExternalLinkRel } from '@/lib/link-policy';
-import type { FusionStage } from '@/lib/content/fusionHeroData';
-import './FusionHero.css';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { gaEventAttributes } from '@hagicode/hagilight-core/analytics-events'
+import { interpolate } from '@/i18n'
+import { localeCopy, type SupportedLocale } from '@/config/site'
+import { getExternalLinkRel } from '@/lib/link-policy'
+import type { FusionStage } from '@/lib/content/fusionHeroData'
+import './FusionHero.css'
 
 interface Props {
-  locale?: SupportedLocale;
-  stages: FusionStage[];
-  entryCount: number;
-  catalogHref?: string;
+  locale?: SupportedLocale
+  stages: FusionStage[]
+  entryCount: number
+  catalogHref?: string
 }
 
 // Click tracking: stable ids (never localized text) so reports can compare locales.
-const GA_LOCATION = 'design_hero';
-const gaBrowse = gaEventAttributes({ category: 'navigation', label: 'heroBrowse', location: GA_LOCATION });
-const gaHagicode = gaEventAttributes({ category: 'navigation', label: 'heroHagicode', location: GA_LOCATION });
+const GA_LOCATION = 'design_hero'
+const gaBrowse = gaEventAttributes({ category: 'navigation', label: 'heroBrowse', location: GA_LOCATION })
+const gaHagicode = gaEventAttributes({ category: 'navigation', label: 'heroHagicode', location: GA_LOCATION })
 
-type ThemeName = 'light' | 'dark';
+type ThemeName = 'light' | 'dark'
 
-type StyleVars = CSSProperties & Record<`--${string}`, string | number>;
+type StyleVars = CSSProperties & Record<`--${string}`, string | number>
 
 function readTheme(): ThemeName {
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
 }
 
 function ArrowDown() {
@@ -31,7 +31,7 @@ function ArrowDown() {
     <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
       <path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" />
     </svg>
-  );
+  )
 }
 
 function ArrowUpRight() {
@@ -39,7 +39,7 @@ function ArrowUpRight() {
     <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
       <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" />
     </svg>
-  );
+  )
 }
 
 function PauseGlyph() {
@@ -48,7 +48,7 @@ function PauseGlyph() {
       <rect x="3.5" y="3" width="3" height="10" fill="currentColor" />
       <rect x="9.5" y="3" width="3" height="10" fill="currentColor" />
     </svg>
-  );
+  )
 }
 
 function PlayGlyph() {
@@ -56,99 +56,99 @@ function PlayGlyph() {
     <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
       <path d="M4.5 3v10L13 8z" fill="currentColor" />
     </svg>
-  );
+  )
 }
 
 export default function FusionHero({ locale = 'en', stages, entryCount, catalogHref = '#gallery-catalog' }: Props) {
-  const copy = localeCopy[locale];
-  const fx = copy.home.fusion;
-  const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  const [theme, setTheme] = useState<ThemeName>('dark');
-  const stageRef = useRef<HTMLDivElement>(null);
-  const clockRef = useRef<HTMLSpanElement>(null);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const copy = localeCopy[locale]
+  const fx = copy.home.fusion
+  const [index, setIndex] = useState(0)
+  const [playing, setPlaying] = useState(true)
+  const [theme, setTheme] = useState<ThemeName>('dark')
+  const stageRef = useRef<HTMLDivElement>(null)
+  const clockRef = useRef<HTMLSpanElement>(null)
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
 
-  const stage = stages[index];
-  const count = String(entryCount);
+  const stage = stages[index]
+  const count = String(entryCount)
 
   // Theme, reduced motion and off-screen pausing. All of it is progressive: the SSR markup is already the finished state.
   useEffect(() => {
-    setTheme(readTheme());
+    setTheme(readTheme())
 
-    const themeObserver = new MutationObserver(() => setTheme(readTheme()));
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    const themeObserver = new MutationObserver(() => setTheme(readTheme()))
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
 
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      setPlaying(false);
+      setPlaying(false)
     }
 
-    const root = stageRef.current;
+    const root = stageRef.current
     const visibility =
       root && 'IntersectionObserver' in window
         ? new IntersectionObserver(
             ([entry]) => {
-              root.dataset.offscreen = entry.isIntersecting ? 'false' : 'true';
+              root.dataset.offscreen = entry.isIntersecting ? 'false' : 'true'
             },
             { threshold: 0.15 },
           )
-        : null;
+        : null
     if (root) {
-      visibility?.observe(root);
+      visibility?.observe(root)
     }
 
     return () => {
-      themeObserver.disconnect();
-      visibility?.disconnect();
-    };
-  }, []);
+      themeObserver.disconnect()
+      visibility?.disconnect()
+    }
+  }, [])
 
   // Advance when the active tab's clock animation finishes. If it already finished before hydration, move on shortly.
   useEffect(() => {
     if (!playing || stages.length < 2) {
-      return undefined;
+      return undefined
     }
 
-    const advance = () => setIndex((current) => (current + 1) % stages.length);
-    const animations = clockRef.current?.getAnimations?.() ?? [];
+    const advance = () => setIndex((current) => (current + 1) % stages.length)
+    const animations = clockRef.current?.getAnimations?.() ?? []
 
     if (animations.length === 0) {
-      const timer = window.setTimeout(advance, 1500);
-      return () => window.clearTimeout(timer);
+      const timer = window.setTimeout(advance, 1500)
+      return () => window.clearTimeout(timer)
     }
 
-    let cancelled = false;
+    let cancelled = false
     animations[0].finished
       .then(() => {
         if (!cancelled) {
-          advance();
+          advance()
         }
       })
-      .catch(() => undefined);
+      .catch(() => undefined)
 
     return () => {
-      cancelled = true;
-    };
-  }, [index, playing, stages.length]);
+      cancelled = true
+    }
+  }, [index, playing, stages.length])
 
   const onTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const last = stages.length - 1;
+    const last = stages.length - 1
     const keys: Record<string, number> = {
       ArrowRight: index === last ? 0 : index + 1,
       ArrowLeft: index === 0 ? last : index - 1,
       Home: 0,
       End: last,
-    };
-    const next = keys[event.key];
+    }
+    const next = keys[event.key]
 
     if (next === undefined) {
-      return;
+      return
     }
 
-    event.preventDefault();
-    setIndex(next);
-    tabRefs.current[next]?.focus();
-  };
+    event.preventDefault()
+    setIndex(next)
+    tabRefs.current[next]?.focus()
+  }
 
   return (
     <section className="fx-hero container" aria-labelledby="fx-title">
@@ -164,13 +164,7 @@ export default function FusionHero({ locale = 'en', stages, entryCount, catalogH
               {interpolate(fx.primaryCta, { count })}
               <ArrowDown />
             </a>
-            <a
-              className="button-secondary fx-cta"
-              href={copy.home.showcaseCtaHref}
-              target="_blank"
-              rel={getExternalLinkRel(copy.home.showcaseCtaHref)}
-              {...gaHagicode}
-            >
+            <a className="button-secondary fx-cta" href={copy.home.showcaseCtaHref} target="_blank" rel={getExternalLinkRel(copy.home.showcaseCtaHref)} {...gaHagicode}>
               {fx.secondaryCta}
               <ArrowUpRight />
             </a>
@@ -179,20 +173,14 @@ export default function FusionHero({ locale = 'en', stages, entryCount, catalogH
 
         {stage ? (
           <div className="fx-stage-wrap">
-            <div
-              ref={stageRef}
-              className="fx-stage shell-panel"
-              data-playing={playing ? 'true' : 'false'}
-              role="group"
-              aria-label={fx.stageLabel}
-            >
+            <div ref={stageRef} className="fx-stage shell-panel" data-playing={playing ? 'true' : 'false'} role="group" aria-label={fx.stageLabel}>
               <div className="fx-tabbar">
                 <div className="fx-tabs" role="tablist" aria-label={fx.tabsLabel} onKeyDown={onTabKeyDown}>
                   {stages.map((item, i) => (
                     <button
                       key={item.slug}
                       ref={(node) => {
-                        tabRefs.current[i] = node;
+                        tabRefs.current[i] = node
                       }}
                       type="button"
                       role="tab"
@@ -204,19 +192,11 @@ export default function FusionHero({ locale = 'en', stages, entryCount, catalogH
                       onClick={() => setIndex(i)}
                     >
                       {item.title}
-                      {i === index ? (
-                        <span key={item.slug} ref={clockRef} className="fx-tab-clock fx-anim" aria-hidden="true" />
-                      ) : null}
+                      {i === index ? <span key={item.slug} ref={clockRef} className="fx-tab-clock fx-anim" aria-hidden="true" /> : null}
                     </button>
                   ))}
                 </div>
-                <button
-                  type="button"
-                  className="fx-toggle"
-                  aria-label={playing ? fx.stop : fx.play}
-                  title={playing ? fx.stop : fx.play}
-                  onClick={() => setPlaying((value) => !value)}
-                >
+                <button type="button" className="fx-toggle" aria-label={playing ? fx.stop : fx.play} title={playing ? fx.stop : fx.play} onClick={() => setPlaying((value) => !value)}>
                   {playing ? <PauseGlyph /> : <PlayGlyph />}
                 </button>
               </div>
@@ -231,11 +211,7 @@ export default function FusionHero({ locale = 'en', stages, entryCount, catalogH
                     <pre className="fx-lines">
                       <code>
                         {stage.lines.map((line, i) => (
-                          <span
-                            key={`${line.kind}-${i}`}
-                            className={`fx-line fx-line-${line.kind} fx-anim`}
-                            style={{ '--i': i } as StyleVars}
-                          >
+                          <span key={`${line.kind}-${i}`} className={`fx-line fx-line-${line.kind} fx-anim`} style={{ '--i': i } as StyleVars}>
                             {line.text}
                           </span>
                         ))}
@@ -260,11 +236,7 @@ export default function FusionHero({ locale = 'en', stages, entryCount, catalogH
                       ))}
                     </div>
                     <div className="fx-frame fx-anim">
-                      <img
-                        src={theme === 'light' ? stage.lightImageUrl : stage.darkImageUrl}
-                        alt={interpolate(copy.card.imageAlt, { title: stage.title })}
-                        decoding="async"
-                      />
+                      <img src={theme === 'light' ? stage.lightImageUrl : stage.darkImageUrl} alt={interpolate(copy.card.imageAlt, { title: stage.title })} decoding="async" />
                     </div>
                     <span className="fx-scan fx-anim" aria-hidden="true" />
                     <a className="fx-open" href={stage.href} aria-label={interpolate(fx.openDesign, { title: stage.title })}>
@@ -306,5 +278,5 @@ export default function FusionHero({ locale = 'en', stages, entryCount, catalogH
         ) : null}
       </div>
     </section>
-  );
+  )
 }

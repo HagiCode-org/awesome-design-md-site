@@ -627,9 +627,7 @@ main {
   margin: 0 auto;
   padding: clamp(1.25rem, 3vw, 2rem);
   text-align: left;
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--accent-secondary) 22%, transparent), transparent 48%),
-    var(--panel-bg);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-secondary) 22%, transparent), transparent 48%), var(--panel-bg);
   animation: showcase-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -720,7 +718,10 @@ main {
   border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, var(--line-main));
   border-radius: 4px;
   background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
-  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
 }
 
 .gallery-showcase-triad li:hover {
@@ -822,7 +823,9 @@ main {
   border-radius: 8px;
   background: var(--page-bg);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-primary) 10%, transparent);
-  transition: border-color 180ms ease, transform 180ms ease;
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
 }
 
 .gallery-video-promo-frame:hover {
@@ -930,7 +933,9 @@ main {
 .design-card {
   display: block;
   overflow: hidden;
-  transition: transform 180ms ease, border-color 180ms ease;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease;
 }
 
 .design-card:hover {

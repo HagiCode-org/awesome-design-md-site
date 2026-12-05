@@ -1,18 +1,18 @@
-import type { SupportedLocale } from '@/config/site';
+import type { SupportedLocale } from '@/config/site'
 
 export interface GettingStartedGuideSection {
-  title: string;
-  items: string[];
+  title: string
+  items: string[]
 }
 
 export interface GettingStartedGuideContent {
-  title: string;
-  description: string;
-  heading: string;
-  intro: string;
-  sections: GettingStartedGuideSection[];
-  commandsTitle: string;
-  commands: string[];
+  title: string
+  description: string
+  heading: string
+  intro: string
+  sections: GettingStartedGuideSection[]
+  commandsTitle: string
+  commands: string[]
 }
 
 const englishGuide: GettingStartedGuideContent = {
@@ -58,22 +58,14 @@ const englishGuide: GettingStartedGuideContent = {
     },
   ],
   commandsTitle: 'Commands',
-  commands: [
-    'npm install',
-    'git submodule update --init --recursive',
-    'pnpm run i18n:check',
-    'pnpm run test',
-    'pnpm run typecheck',
-    'SITE_URL=https://your-domain.example pnpm run build',
-  ],
-};
+  commands: ['npm install', 'git submodule update --init --recursive', 'pnpm run i18n:check', 'pnpm run test', 'pnpm run typecheck', 'SITE_URL=https://your-domain.example pnpm run build'],
+}
 
 const simplifiedChineseGuide: GettingStartedGuideContent = {
   title: '快速开始',
   description: 'Awesome Design MD 画廊站点壳层的初始化说明。',
   heading: '快速开始',
-  intro:
-    '此站点是一个面向 awesome-design-md 上游目录的静态 Astro 画廊壳层。英文保持无前缀默认路由，站点壳层已扩展到与 HagiCode Desktop 一致的语言范围。',
+  intro: '此站点是一个面向 awesome-design-md 上游目录的静态 Astro 画廊壳层。英文保持无前缀默认路由，站点壳层已扩展到与 HagiCode Desktop 一致的语言范围。',
   sections: [
     {
       title: '已包含',
@@ -95,10 +87,7 @@ const simplifiedChineseGuide: GettingStartedGuideContent = {
     },
     {
       title: '壳层样式来源',
-      items: [
-        '运行时页头与壳层样式应修改 public/global.css，因为 BaseLayout.astro 直接链接 /global.css。',
-        '除非布局导入路径发生变化，否则将 src/styles/global.css 视为参考副本。',
-      ],
+      items: ['运行时页头与壳层样式应修改 public/global.css，因为 BaseLayout.astro 直接链接 /global.css。', '除非布局导入路径发生变化，否则将 src/styles/global.css 视为参考副本。'],
     },
     {
       title: '建议先做',
@@ -111,16 +100,9 @@ const simplifiedChineseGuide: GettingStartedGuideContent = {
     },
   ],
   commandsTitle: '命令',
-  commands: [
-    'npm install',
-    'git submodule update --init --recursive',
-    'pnpm run i18n:check',
-    'pnpm run test',
-    'pnpm run typecheck',
-    'SITE_URL=https://your-domain.example pnpm run build',
-  ],
-};
+  commands: ['npm install', 'git submodule update --init --recursive', 'pnpm run i18n:check', 'pnpm run test', 'pnpm run typecheck', 'SITE_URL=https://your-domain.example pnpm run build'],
+}
 
 export function getGettingStartedGuideContent(locale: SupportedLocale): GettingStartedGuideContent {
-  return locale === 'zh-CN' ? simplifiedChineseGuide : englishGuide;
+  return locale === 'zh-CN' ? simplifiedChineseGuide : englishGuide
 }

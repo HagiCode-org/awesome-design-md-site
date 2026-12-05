@@ -15,5 +15,10 @@ minimumReleaseAgeExclude:
 
 # Agent skills shipped inside dependencies are not installed into the repository (reviewed: denied).
 permissions:
-  '@hagicode/hagi18n':
+  "@hagicode/hagi18n":
     skills: false
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plus: 1.9.0
+overrides:
+  vite@*: "catalog:"
