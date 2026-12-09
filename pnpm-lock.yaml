@@ -228,8 +228,8 @@ importers:
         specifier: 5.3.0
         version: 5.3.0
       '@hagicode/hagi18n':
-        specifier: ^0.3.2
-        version: 0.3.2
+        specifier: ^0.3.3
+        version: 0.3.3
       '@testing-library/jest-dom':
         specifier: ^6.9.1
         version: 6.9.1
@@ -820,8 +820,8 @@ packages:
   '@fontsource/commit-mono@5.3.0':
     resolution: {integrity: sha512-Bs+zlEWHDgk/cCVWEMJJaA7LbBU3Ixi5Zums+SSwMKdm2N7RJ4P7jCJTwsMHRt5WFiXYB0tu0q9HMfkn0YsLsQ==}
 
-  '@hagicode/hagi18n@0.3.2':
-    resolution: {integrity: sha512-dKlNLTWSrMcQsMDhPB1aW9ea68EaDxPKW0IZJsUuBvFZVYITPCMy3XLTBVcJvxGUQUNFIvEvLYIE94ky9mSWZA==}
+  '@hagicode/hagi18n@0.3.3':
+    resolution: {integrity: sha512-EodZQ89yfghu4+1SF9tFsR9h2BDOc4nEZoZTwz1BPCv3dXoX9pHqVeA1LusifIJFcXECJvMQqxLDpN98nQxUIg==}
     engines: {node: '>=24.0.0'}
     hasBin: true
 
@@ -3862,7 +3862,7 @@ snapshots:
 
   '@fontsource/commit-mono@5.3.0': {}
 
-  '@hagicode/hagi18n@0.3.2':
+  '@hagicode/hagi18n@0.3.3':
     dependencies:
       '@types/js-yaml': 4.0.9
       commander: 14.0.3
