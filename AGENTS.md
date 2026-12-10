@@ -48,6 +48,7 @@ Requires Node.js 24+. `pnpm run build` first runs `prepare:i18n` and `previews:v
 - Keep the gallery site shell design (two-theme colors, typography, search, preview tabs) aligned with `DESIGN.md`.
 - Use `pnpm run i18n:check` to validate locale consistency.
 - Footer, favicon, analytics, RSS and `llms.txt` come from `@hagicode/hagilight` / `hagilight-core` (configured in `astro.config.mjs`); upgrade them together and adjust the build verification scripts if footer or promoto output changes. Analytics renders the shared `@hagicode/hagilight-core` components directly (no local wrappers; PostHog is injected by `hagilight()`), and the site identifies itself to the footer/promoto banner with `siteId` `awesome-design-gallery` so it is absent from its own Ecosystem Sites list.
+- Git: workflow form `local-hub-source` (see `hagi:repo-workflow`). Commit on `main` and `git push origin main` to the NAS hub. `.gitea/workflows/sync-main.yml` relays `main` to GitHub (fast-forward only, on push and every 30 minutes). Never push to the GitHub remote directly, and never force-push.
 
 ## PostHog Events
 
