@@ -37,8 +37,9 @@ describe('BaseLayout promoto integration', () => {
   it('uses the shared gallery icon without a site-specific feed link', async () => {
     const source = await readFile(layoutPath, 'utf8')
 
-    expect(source).toContain('https://cdn.jsdelivr.net/npm/@hagicode/hagilight-core@0.5.0/favicon.ico')
-    expect(source).toContain('type="image/x-icon"')
+    expect(source).toContain("import { resolveFaviconHeadEntry } from '@hagicode/hagilight-core/favicon';")
+    expect(source).toContain("import sharedFaviconUrl from '@hagicode/hagilight-core/favicon.ico';")
+    expect(source).not.toContain('cdn.jsdelivr.net')
     expect(source).not.toContain('application/rss+xml')
     expect(source).not.toContain('rssLink')
     expect(source).not.toContain('href="/favicon.ico"')

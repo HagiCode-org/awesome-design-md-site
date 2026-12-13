@@ -4,6 +4,8 @@ import GoogleAnalytics from '@hagicode/hagilight-core/GoogleAnalytics';
 import Header from '@/components/site/Header.astro';
 import Footer from '@hagicode/hagilight-core/Footer';
 import PromotoBanner from '@hagicode/hagilight-core/PromotoBanner';
+import { resolveFaviconHeadEntry } from '@hagicode/hagilight-core/favicon';
+import sharedFaviconUrl from '@hagicode/hagilight-core/favicon.ico';
 import {
   getGalleryNav,
   getAlternateOgLocales,
@@ -47,8 +49,7 @@ const chromeCopy = localeCopy[lang].chrome;
 const siteMeta = getSiteMeta(lang);
 const seoLocale = getSeoLocaleMetadata(lang);
 const languageLinks = getLanguageLinks(currentPath);
-const hagilightFaviconUrl =
-  'https://cdn.jsdelivr.net/npm/@hagicode/hagilight-core@0.5.0/favicon.ico';
+const faviconEntry = resolveFaviconHeadEntry([], { href: sharedFaviconUrl });
 const alternateLanguageLinks = languageLinks.map((item) => ({
   ...item,
   href: toAbsoluteSiteUrl(item.href, siteUrl),
@@ -89,7 +90,7 @@ const pageStructuredData = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-    <link rel="icon" type="image/x-icon" href={hagilightFaviconUrl} />
+    {faviconEntry && <link {...faviconEntry.attrs} />}
     <link rel="stylesheet" href="/global.css" />
     <script is:inline type="module" src="https://get.microsoft.com/badge/ms-store-badge.bundled.js"></script>
     <link rel="canonical" href={canonicalUrl} />
