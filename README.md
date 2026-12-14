@@ -41,6 +41,16 @@ pnpm run i18n:check  # 校验多语言一致性
 
 更多命令与目录说明见 `AGENTS.md`。
 
+## 目录
+
+```text
+src/                       站点代码：页面、组件、库、多语言资源
+vendor/awesome-design-md/  上游内容（git 子模块，不直接编辑）
+public/preview-images/     本地渲染的预览图（AVIF，由脚本生成）
+scripts/                   预览图渲染与校验、i18n 生成、构建后检查
+DESIGN.md                  站点自身的设计系统（不是上游条目）
+```
+
 ## 内容来源与许可
 
 画廊内容来自上游 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md)，该项目采用 MIT 许可证（Copyright (c) 2026 VoltAgent）。上游说明这些文档提取自公开网站，按“原样”提供，并不主张对任何站点视觉标识的所有权。
