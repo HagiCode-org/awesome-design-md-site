@@ -182,11 +182,11 @@ importers:
         specifier: ^5.0.1
         version: 5.0.3(@types/node@25.5.2)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.27.7)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@6.0.3)(yaml@2.9.1)
       '@hagicode/hagilight':
-        specifier: 0.28.0
-        version: 0.28.0(astro@7.3.8(@types/node@25.5.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.27.7)(typescript@6.0.3)(yaml@2.9.1))
+        specifier: 0.30.0
+        version: 0.30.0(astro@7.3.8(@types/node@25.5.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.27.7)(typescript@6.0.3)(yaml@2.9.1))
       '@hagicode/hagilight-core':
-        specifier: 0.28.0
-        version: 0.28.0(astro@7.3.8(@types/node@25.5.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.27.7)(typescript@6.0.3)(yaml@2.9.1))
+        specifier: 0.30.0
+        version: 0.30.0(astro@7.3.8(@types/node@25.5.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.27.7)(typescript@6.0.3)(yaml@2.9.1))
       astro:
         specifier: ^7.3.8
         version: 7.3.8(@types/node@25.5.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.27.7)(typescript@6.0.3)(yaml@2.9.1)
@@ -825,16 +825,16 @@ packages:
     engines: {node: '>=24.0.0'}
     hasBin: true
 
-  '@hagicode/hagilight-core@0.28.0':
-    resolution: {integrity: sha512-4kOG8kaXyivK4VoIRv9oMjqv7/K+bcaruTOLksPouF1Q9op2cgK/eYY0MUifMQuMcJdA5xLuN9osdpFMz/60/w==}
+  '@hagicode/hagilight-core@0.30.0':
+    resolution: {integrity: sha512-8s1GRemWGisOfc378ZLvT+xx46Fb58yNWP79vsmm2YWhoNVrO7zIJXFUfWEAWV8AxtEbUTPlJaDLTDI21T95Fg==}
     peerDependencies:
       astro: '>=7'
     peerDependenciesMeta:
       astro:
         optional: true
 
-  '@hagicode/hagilight@0.28.0':
-    resolution: {integrity: sha512-v1HNvDEaKfV8HactG7I7YU7os7r7b+Kpj+UB78/yy95OMedcRGG2FpaQ6pWm20V3HWgQ75wMVG0JWvSIQwQpvQ==}
+  '@hagicode/hagilight@0.30.0':
+    resolution: {integrity: sha512-3JhpfdYxK60a3EdU0Ntk7W8aeNzRf22XVGhL9SpSE2O02Mh/G7+SxcqhU6RhcSW+G5REsv8pTYy31Bj23JgXLw==}
     peerDependencies:
       astro: '>=7'
 
@@ -3868,16 +3868,16 @@ snapshots:
       commander: 14.0.3
       js-yaml: 4.3.2
 
-  '@hagicode/hagilight-core@0.28.0(astro@7.3.8(@types/node@25.5.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.27.7)(typescript@6.0.3)(yaml@2.9.1))':
+  '@hagicode/hagilight-core@0.30.0(astro@7.3.8(@types/node@25.5.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.27.7)(typescript@6.0.3)(yaml@2.9.1))':
     dependencies:
       '@astrojs/rss': 4.0.19
     optionalDependencies:
       astro: 7.3.8(@types/node@25.5.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.27.7)(typescript@6.0.3)(yaml@2.9.1)
 
-  '@hagicode/hagilight@0.28.0(astro@7.3.8(@types/node@25.5.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.27.7)(typescript@6.0.3)(yaml@2.9.1))':
+  '@hagicode/hagilight@0.30.0(astro@7.3.8(@types/node@25.5.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.27.7)(typescript@6.0.3)(yaml@2.9.1))':
     dependencies:
       '@astrojs/sitemap': 3.7.4
-      '@hagicode/hagilight-core': 0.28.0(astro@7.3.8(@types/node@25.5.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.27.7)(typescript@6.0.3)(yaml@2.9.1))
+      '@hagicode/hagilight-core': 0.30.0(astro@7.3.8(@types/node@25.5.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.27.7)(typescript@6.0.3)(yaml@2.9.1))
       astro: 7.3.8(@types/node@25.5.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.27.7)(typescript@6.0.3)(yaml@2.9.1)
 
   '@img/colour@1.1.0': {}
