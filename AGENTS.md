@@ -22,6 +22,7 @@ pnpm run i18n:check
 pnpm run previews:verify
 pnpm test
 pnpm run typecheck
+pnpm run check:registry
 pnpm run previews:render                    # maintainer only: needs Chromium and fonts access
 git submodule update --init --recursive   # needed for real gallery content
 ```
