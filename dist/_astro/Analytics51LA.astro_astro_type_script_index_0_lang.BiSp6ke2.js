@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/consent-gate.BEXblDdY.js","_astro/rolldown-runtime.BLXQ4ufn.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper.C_TS3VOc.js";document.querySelector(`script[data-hagilight-analytics]`)&&e(()=>import(`./consent-gate.BEXblDdY.js`).then(e=>e.t).then(e=>e.mountConsentGate()),__vite__mapDeps([0,1]));
