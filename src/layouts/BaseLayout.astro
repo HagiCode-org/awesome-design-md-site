@@ -1,6 +1,8 @@
 ---
 import Analytics51LA from '@hagicode/hagilight-core/Analytics51LA';
 import GoogleAnalytics from '@hagicode/hagilight-core/GoogleAnalytics';
+import CookieConsent from '@hagicode/hagilight-core/CookieConsent';
+import PostHog from '@hagicode/hagilight-core/PostHog';
 import Header from '@/components/site/Header.astro';
 import Footer from '@hagicode/hagilight-core/Footer';
 import PromotoBanner from '@hagicode/hagilight-core/PromotoBanner';
@@ -195,9 +197,11 @@ const pageStructuredData = {
         <slot />
       </main>
       <PromotoBanner locale={lang} siteId={hagilightSiteId} />
-      <Footer locale={lang} links={{ siteId: hagilightSiteId }} />
+      <Footer consent locale={lang} links={{ siteId: hagilightSiteId }} />
+      <CookieConsent providers={['googleAnalytics', 'fiftyOneLa', 'posthog']} locale={lang} />
     </div>
-    <Analytics51LA siteId="L6b88a5yK4h2Xnci" />
-    <GoogleAnalytics measurementId="G-EN03FMT2Q4" />
+    <Analytics51LA siteId="L6b88a5yK4h2Xnci" consent={true} />
+    <PostHog framework="astro" consent={true} />
+    <GoogleAnalytics measurementId="G-EN03FMT2Q4" consent={true} />
   </body>
 </html>

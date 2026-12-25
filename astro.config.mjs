@@ -27,6 +27,6 @@ export default defineConfig({
       },
     },
   },
-  integrations: [hagilight({ llms: { maxLinksPerSection: 60 } }), react(), mdx()],
+  integrations: [hagilight({ llms: { maxLinksPerSection: 60 }, analytics: { posthog: { enabled: false } } }), react(), mdx()],
   scopedStyleStrategy: 'where',
 })

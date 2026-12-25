@@ -58,7 +58,7 @@ describe('BaseLayout promoto integration', () => {
     const source = await readFile(layoutPath, 'utf8')
 
     expect(source).toContain("const hagilightSiteId = 'awesome-design-gallery';")
-    expect(source).toContain('<Footer locale={lang} links={{ siteId: hagilightSiteId }} />')
+    expect(source).toContain('<Footer consent locale={lang} links={{ siteId: hagilightSiteId }} />')
     expect(source).toContain('<PromotoBanner locale={lang} siteId={hagilightSiteId} />')
   })
 
