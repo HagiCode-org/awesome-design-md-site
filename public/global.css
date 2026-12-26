@@ -1527,9 +1527,13 @@ main {
     letter-spacing: 0.08em;
   }
 
+  /* The select is as wide as its longest option (uppercased Português). At 390px with Inter that pushed the brand
+     text under the select border, so the label is set a little tighter. */
   .language-select {
     padding-left: 0.5rem;
     padding-right: 1.25rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
   }
 
   .language-select-icon {
