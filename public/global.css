@@ -1478,7 +1478,8 @@ main {
   }
 
   .language-select {
-    padding-right: 1.7rem;
+    padding-left: 0.5rem;
+    padding-right: 1.25rem;
   }
 
   .language-select-icon {
