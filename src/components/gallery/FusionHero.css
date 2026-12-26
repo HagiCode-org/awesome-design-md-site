@@ -66,6 +66,14 @@
   text-wrap: pretty;
 }
 
+.fx-community {
+  --hagilight-qq-surface: #141414;
+  --hagilight-qq-text: #fff;
+  --hagilight-qq-accent: var(--accent-primary);
+  --hagilight-qq-on-accent: var(--accent-on-primary);
+  margin-top: 0.75rem;
+}
+
 .fx-actions {
   display: flex;
   flex-wrap: wrap;

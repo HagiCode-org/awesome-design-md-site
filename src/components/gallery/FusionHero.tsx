@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { gaEventAttributes } from '@hagicode/hagilight-core/analytics-events'
+import { installQqGroup, renderQqGroup } from '@hagicode/hagilight-core/qq-group'
+import '@hagicode/hagilight-core/qq-group.css'
 import { interpolate } from '@/i18n'
 import { localeCopy, type SupportedLocale } from '@/config/site'
 import { getExternalLinkRel } from '@/lib/link-policy'
@@ -61,6 +63,7 @@ function PlayGlyph() {
 
 export default function FusionHero({ locale = 'en', stages, entryCount, catalogHref = '#gallery-catalog' }: Props) {
   const copy = localeCopy[locale]
+  useEffect(() => installQqGroup(), [])
   const fx = copy.home.fusion
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(true)
@@ -169,6 +172,7 @@ export default function FusionHero({ locale = 'en', stages, entryCount, catalogH
               <ArrowUpRight />
             </a>
           </div>
+          <div className="fx-community" dangerouslySetInnerHTML={{ __html: renderQqGroup({ locale }) }} />
         </div>
 
         {stage ? (
