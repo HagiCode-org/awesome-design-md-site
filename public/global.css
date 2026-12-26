@@ -108,6 +108,21 @@ html.dark {
   box-shadow: 0 0 0 3px #ffffff;
 }
 
+/* The consent card (CookieConsent from @hagicode/hagilight-core) reads --sl-color-* with light fallbacks, and only the
+   promotion banner defines those, so the card stayed light in dark mode. Its --hc-* colours map to the theme tokens:
+   theme.css sets --card, --foreground and the rest under :root and .dark, and the brand overrides above set
+   --primary, --primary-text and --ring per theme. Only colours change; the card keeps its place and copy. */
+:root .hagilight-consent {
+  --hc-accent: var(--primary-text);
+  --hc-bg: var(--card);
+  --hc-text: var(--foreground);
+  --hc-muted: var(--muted-foreground);
+  --hc-border: var(--border);
+  --hc-action-bg: var(--primary);
+  --hc-action-fg: var(--primary-foreground);
+  --hc-focus: var(--ring);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -219,6 +234,7 @@ pre {
 }
 
 .brand-logo {
+  flex: none;
   width: 32px;
   height: 32px;
   border: 1px solid var(--line-main);
@@ -425,6 +441,11 @@ pre {
 
 .theme-toggle {
   white-space: nowrap;
+}
+
+.theme-toggle-glyph {
+  flex: none;
+  line-height: 1;
 }
 
 .header-utility {
@@ -1418,10 +1439,34 @@ main {
     width: 100%;
   }
 
+  /* Row one: brand, language and theme controls, ≡ menu. Row two: the primary navigation. In one row the brand
+     column collapsed to 0px at 390px and its text ran under the Gallery link. */
   .header-panel {
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     gap: 0.55rem;
     padding: 0.8rem 0.9rem;
+  }
+
+  .header-panel > .brand-mark {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .header-panel > .header-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .header-panel > .header-utility {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .header-panel > .site-nav-primary {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: stretch;
+    justify-content: flex-start;
   }
 
   .brand-mark,
@@ -1460,6 +1505,11 @@ main {
   .header-actions {
     gap: 0.45rem;
     flex-wrap: nowrap;
+  }
+
+  /* Language select and theme toggle keep their natural width; at 390px the toggle was 5px narrower than its content. */
+  .header-actions > * {
+    flex: none;
   }
 
   .language-select-shell {
@@ -2186,8 +2236,14 @@ kbd {
   scroll-margin-top: calc(var(--detail-sticky-top) + var(--doc-bar-height, 6rem) + 1rem);
 }
 
-.document-copy :where(p, li, td, th) {
+.document-copy :where(p, li) {
   overflow-wrap: anywhere;
+}
+
+/* Table cells wrap only at spaces and hyphens: a name such as DESIGN.md or a description word stays whole, and a
+   table wider than the card scrolls inside .detail-documents .markdown-shell rather than widening the page. */
+.document-copy :where(td, th) {
+  overflow-wrap: normal;
 }
 
 .document-copy :where(pre) {
