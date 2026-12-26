@@ -26,3 +26,6 @@ catalog:
   vite-plus: 1.9.0
 overrides:
   vite@*: "catalog:"
+  # With autoInstallPeers false, @astrojs/mdx resolved its markdown-satteri peer to 0.4.2. Pin the
+  # version that astro itself uses so the lockfile has a single markdown-satteri resolution.
+  "@astrojs/markdown-satteri": 0.4.3
