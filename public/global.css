@@ -1,49 +1,62 @@
 @import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600&family=Inter:wght@400;500;600;700;900&display=swap');
 
+/* Colours, shadow and radius come from @hagicode/ui theme.css, which BaseLayout loads before this file.
+   theme.css switches themes on the .dark class. BaseLayout and ThemeToggle set that class next to
+   data-theme; the [data-theme] selectors below only keep the brand values that differ per theme. */
 :root,
-[data-theme='dark'] {
+[data-theme='dark'],
+[data-theme='light'] {
   --site-gutter: 1rem;
   --site-max-width: 1200px;
   --site-max-width-wide: 1440px;
   --site-reading-width: 1040px;
-  --page-bg: #000000;
-  --page-bg-soft: #141414;
-  --page-bg-elevated: rgba(0, 0, 0, 0.92);
-  --panel-bg: rgba(20, 20, 20, 0.92);
-  --panel-solid: #141414;
-  --text-main: #ffffff;
-  --text-soft: #a0a0a0;
-  --text-muted: #585858;
-  --line-main: rgba(65, 65, 65, 0.8);
-  --line-soft: rgba(65, 65, 65, 0.4);
-  --accent-primary: #faff69;
-  --accent-secondary: #166534;
-  --accent-tertiary: #f4f692;
-  --accent-border: #4f5100;
-  --accent-on-primary: #151515;
-  --shadow-panel: none;
+  --page-bg: var(--background);
+  --page-bg-soft: var(--card);
+  --page-bg-elevated: color-mix(in srgb, var(--background) 92%, transparent);
+  --panel-bg: color-mix(in srgb, var(--card) 92%, transparent);
+  --panel-solid: var(--card);
+  --text-main: var(--foreground);
+  --text-soft: var(--muted-foreground);
+  --text-muted: var(--theme-muted-foreground);
+  --line-main: color-mix(in oklab, var(--border) 50%, transparent);
+  --line-soft: color-mix(in oklab, var(--border) 25%, transparent);
+  --accent-primary: var(--primary);
+  --accent-on-primary: var(--primary-foreground);
+  --shadow-panel: var(--shell-panel-shadow);
   --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-code: 'Inconsolata', 'SFMono-Regular', monospace;
 }
 
+/* Site brand over theme.css: green primary in light, yellow primary in dark. html:root and html.dark
+   outrank the token file's :root and .dark whatever the stylesheet order. */
+html:root {
+  --primary: #166534;
+  --primary-foreground: #ffffff;
+  --primary-text: #166534;
+  --ring: #166534;
+  --radius: 4px;
+}
+
+html.dark {
+  --primary: #faff69;
+  --primary-foreground: #151515;
+  --primary-text: #faff69;
+  --ring: #faff69;
+  --radius: 4px;
+}
+
+:root,
+[data-theme='dark'] {
+  --accent-secondary: #166534;
+  --accent-tertiary: #f4f692;
+  --accent-border: #4f5100;
+}
+
 [data-theme='light'] {
-  --page-bg: #ffffff;
-  --page-bg-soft: #f8f8f8;
-  --page-bg-elevated: rgba(255, 255, 255, 0.95);
-  --panel-bg: rgba(255, 255, 255, 0.96);
-  --panel-solid: #ffffff;
-  --text-main: #000000;
-  --text-soft: #414141;
-  --text-muted: #a0a0a0;
-  --line-main: #e5e7eb;
-  --line-soft: #f0f0f0;
-  --accent-primary: #166534;
   --accent-secondary: #faff69;
   --accent-tertiary: #14572f;
-  --accent-border: #e5e7eb;
-  --accent-on-primary: #ffffff;
-  --shadow-panel: none;
+  --accent-border: color-mix(in oklab, var(--border) 50%, transparent);
 }
 
 .hagilight-promoto {
@@ -141,9 +154,9 @@ pre {
   z-index: 100;
   padding: 0.7rem 1rem;
   border: 1px solid var(--accent-primary);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--accent-primary);
-  color: #151515;
+  color: var(--accent-on-primary);
   font-weight: 700;
 }
 
@@ -203,7 +216,7 @@ pre {
   width: 32px;
   height: 32px;
   border: 1px solid var(--line-main);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--accent-primary);
 }
 
@@ -293,7 +306,7 @@ pre {
   gap: 0.45rem;
   min-height: 44px;
   border: 1px solid var(--line-main);
-  border-radius: 4px;
+  border-radius: var(--radius);
   padding: 0.72rem 1rem;
   background: transparent;
   color: var(--text-main);
@@ -334,7 +347,7 @@ pre {
   width: 100%;
   min-height: 44px;
   border: 1px solid var(--line-main);
-  border-radius: 4px;
+  border-radius: var(--radius);
   padding: 0.72rem 2rem 0.72rem 0.9rem;
   background: transparent;
   color: var(--text-main);
@@ -361,8 +374,9 @@ pre {
   pointer-events: none;
 }
 
+/* The native option list keeps a light system background in both themes, so the text stays dark. */
 .language-select option {
-  color: #111111;
+  color: var(--fx-black);
 }
 
 .site-nav-link:hover,
@@ -447,7 +461,7 @@ pre {
   border: 1px solid var(--accent-border);
   border-radius: 8px;
   background: color-mix(in srgb, var(--panel-bg) 97%, transparent);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 18px 48px color-mix(in srgb, var(--fx-black) 24%, transparent);
 }
 
 .header-utility-link {
@@ -553,7 +567,7 @@ main {
   min-height: 44px;
   padding: 0.75rem 1rem;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: var(--radius);
   font-weight: 600;
 }
 
@@ -678,7 +692,7 @@ main {
   margin-bottom: 1rem;
   padding: 0.35rem 0.65rem;
   border: 1px solid var(--accent-border);
-  border-radius: 4px;
+  border-radius: var(--radius);
   color: var(--accent-primary);
   font-weight: 700;
 }
@@ -766,7 +780,7 @@ main {
 
 .gallery-hero-signal::after {
   inset: 20% 28%;
-  border-radius: 4px;
+  border-radius: var(--radius);
   transform: rotate(45deg);
   background: color-mix(in srgb, var(--accent-primary) 7%, transparent);
 }
@@ -969,7 +983,7 @@ main {
   overflow: hidden;
   aspect-ratio: 16 / 10;
   border: 1px solid var(--line-main);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--page-bg);
 }
 
@@ -1031,7 +1045,7 @@ main {
 .gallery-search-input {
   width: 100%;
   border: 1px solid var(--line-main);
-  border-radius: 4px;
+  border-radius: var(--radius);
   padding: 0.95rem 1rem;
   background: var(--page-bg-soft);
   color: var(--text-main);
@@ -1067,7 +1081,7 @@ main {
   margin-top: 1rem;
   padding: 1rem;
   border: 1px dashed var(--accent-border);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--page-bg-soft);
 }
 
@@ -1112,7 +1126,7 @@ main {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  background: #ffffff;
+  background: var(--panel-solid);
   pointer-events: none;
 }
 
@@ -1136,7 +1150,7 @@ main {
   align-items: center;
   padding: 0.38rem 0.72rem;
   border: 1px solid var(--line-main);
-  border-radius: 4px;
+  border-radius: var(--radius);
   color: var(--text-soft);
   font-size: 0.78rem;
   font-weight: 600;
@@ -1235,7 +1249,7 @@ main {
 .document-copy :where(code),
 .markdown-shell :where(code) {
   padding: 0.18rem 0.35rem;
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--page-bg-soft);
 }
 
@@ -1243,7 +1257,7 @@ main {
 .markdown-shell :where(pre) {
   overflow-x: auto;
   padding: 1rem;
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--page-bg-soft);
 }
 
@@ -1605,7 +1619,7 @@ main {
   min-width: 0;
   padding: 0.85rem;
   border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, var(--line-main));
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
   transition:
     border-color 180ms ease,
@@ -1642,7 +1656,7 @@ main {
   min-height: 44px;
   padding: 0.72rem 1rem;
   border: 1px solid color-mix(in srgb, var(--accent-primary) 45%, var(--line-main));
-  border-radius: 4px;
+  border-radius: var(--radius);
   color: var(--accent-primary);
   font-size: 0.875rem;
   font-weight: 600;
@@ -1819,7 +1833,7 @@ kbd {
   height: 1.5rem;
   padding: 0 0.35rem;
   border: 1px solid var(--line-main);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--page-bg-soft);
   color: var(--text-soft);
   font-family: var(--font-code);
@@ -1939,7 +1953,7 @@ kbd {
   width: 44px;
   min-height: 44px;
   border: 1px solid var(--line-main);
-  border-radius: 4px;
+  border-radius: var(--radius);
   color: var(--text-main);
   transition:
     transform 180ms ease,
@@ -1972,7 +1986,7 @@ kbd {
   overflow: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--line-main);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--page-bg-soft);
 }
 
@@ -2012,7 +2026,7 @@ kbd {
   height: auto;
   margin-inline: auto;
   border: 0;
-  background: #ffffff;
+  background: var(--panel-solid);
   transition:
     width 420ms var(--ease-out-expo),
     opacity 180ms ease;
@@ -2099,7 +2113,7 @@ kbd {
   padding-bottom: 2px;
   scrollbar-width: thin;
   scrollbar-color: var(--line-main) transparent;
-  mask-image: linear-gradient(to right, transparent, #000 0.75rem, #000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, var(--fx-black) 0.75rem, var(--fx-black) calc(100% - 1.5rem), transparent);
   padding-inline: 0.75rem;
 }
 
@@ -2125,7 +2139,7 @@ kbd {
   padding: 0.3rem 0.7rem;
   overflow: hidden;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--text-soft);
   font: inherit;
@@ -2340,7 +2354,7 @@ kbd {
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--accent-primary);
   color: var(--accent-on-primary);
   opacity: 0;

@@ -13,6 +13,10 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - "@hagicode/*"
 
+# @hagicode/ui lists React, Tailwind and Radix as required peers. This site only imports the token
+# stylesheet (theme.css) and renders static Astro pages, so those peers must not be installed here.
+autoInstallPeers: false
+
 # Agent skills shipped inside dependencies are not installed into the repository (reviewed: denied).
 permissions:
   "@hagicode/hagi18n":

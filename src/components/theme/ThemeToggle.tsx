@@ -28,6 +28,7 @@ export default function ThemeToggle({ locale = 'en' }: Props) {
   function toggleTheme() {
     const resolved = nextTheme
     document.documentElement.dataset.theme = resolved
+    document.documentElement.classList.toggle('dark', resolved === 'dark')
     localStorage.setItem('adms-theme', resolved)
     setTheme(resolved)
   }

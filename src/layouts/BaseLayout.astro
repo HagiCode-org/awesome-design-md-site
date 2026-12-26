@@ -6,6 +6,7 @@ import PostHog from '@hagicode/hagilight-core/PostHog';
 import Header from '@/components/site/Header.astro';
 import Footer from '@hagicode/hagilight-core/Footer';
 import PromotoBanner from '@hagicode/hagilight-core/PromotoBanner';
+import '@hagicode/ui/theme.css';
 import { resolveFaviconHeadEntry } from '@hagicode/hagilight-core/favicon';
 import sharedFaviconUrl from '@hagicode/hagilight-core/favicon.ico';
 import {
@@ -83,7 +84,7 @@ const pageStructuredData = {
 ---
 
 <!doctype html>
-<html lang={seoLocale.htmlLang} dir={seoLocale.direction} data-theme="dark">
+<html lang={seoLocale.htmlLang} dir={seoLocale.direction} data-theme="dark" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -130,6 +131,7 @@ const pageStructuredData = {
         const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const theme = stored || (systemDark ? 'dark' : 'light');
         document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.toggle('dark', theme === 'dark');
       })();
     </script>
     <script is:inline>

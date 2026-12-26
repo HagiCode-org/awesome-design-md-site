@@ -32,19 +32,19 @@ The shell must stay distinct from gallery entries. A vendor entry may use any pa
 
 | Role | Dark | Light | Usage |
 | --- | --- | --- | --- |
-| Page background | `#000000` | `#ffffff` | Whole page base |
-| Soft surface | `#141414` | `#f8f8f8` | Preview wells, inputs, code blocks |
-| Panel background | `rgba(20,20,20,0.92)` | `rgba(255,255,255,0.96)` | Header, hero, toolbar, detail panels |
-| Main border | `rgba(65,65,65,0.8)` | `#e5e7eb` | All shell containment |
-| Soft border | `rgba(65,65,65,0.4)` | `#f0f0f0` | Secondary boundaries |
+| Page background | `var(--background)` | `var(--background)` | Whole page base |
+| Soft surface | `var(--card)` | `var(--card)` | Preview wells, inputs, code blocks |
+| Panel background | `color-mix(in srgb, var(--card) 92%, transparent)` | `color-mix(in srgb, var(--card) 92%, transparent)` | Header, hero, toolbar, detail panels |
+| Main border | `color-mix(in oklab, var(--border) 50%, transparent)` | `color-mix(in oklab, var(--border) 50%, transparent)` | All shell containment |
+| Soft border | `color-mix(in oklab, var(--border) 25%, transparent)` | `color-mix(in oklab, var(--border) 25%, transparent)` | Secondary boundaries |
 
 ### Text
 
 | Role | Dark | Light |
 | --- | --- | --- |
-| Primary text | `#ffffff` | `#000000` |
-| Secondary text | `#a0a0a0` | `#414141` |
-| Muted text | `#585858` | `#a0a0a0` |
+| Primary text | `var(--foreground)` | `var(--foreground)` |
+| Secondary text | `var(--muted-foreground)` | `var(--muted-foreground)` |
+| Muted text | `var(--theme-muted-foreground)` | `var(--theme-muted-foreground)` |
 
 ### Rules
 
