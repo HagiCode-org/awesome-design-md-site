@@ -230,7 +230,7 @@ describe('awesomeDesignCatalog', () => {
     const catalogSlugs = catalog.entries.map((entry) => entry.slug).sort()
 
     expect(Object.keys((previewImageManifest as PreviewImageManifest).entries).sort()).toEqual(catalogSlugs)
-  })
+  }, 60_000) // Walks the whole real vendor tree, which can exceed the 5 s default on this machine.
 })
 
 async function catalogOptions(sourceRoot: string) {
