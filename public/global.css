@@ -28,6 +28,12 @@
   --font-code: 'Inconsolata', 'SFMono-Regular', monospace;
 }
 
+/* DESIGN.md: borders carry the depth, so light-mode panels take no soft atmospheric shadow. Dark mode
+   keeps the token value. :root:not(.dark) outranks the :root block above. */
+:root:not(.dark) {
+  --shadow-panel: none;
+}
+
 /* Site brand over theme.css: green primary in light, yellow primary in dark. html:root and html.dark
    outrank the token file's :root and .dark whatever the stylesheet order. */
 html:root {
