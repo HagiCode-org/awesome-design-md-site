@@ -31,7 +31,7 @@ Requires Node.js 24+. `pnpm run build` first runs `prepare:i18n` and `previews:v
 
 ## Key Paths
 
-- `src/pages/`: Astro routes (gallery, detail pages)
+- `src/pages/`: Astro routes (gallery, detail pages, the getting-started guide under `guide/`, the raw preview route `previews/[slug]/[variant].html.ts` and the download route `designs/[slug]/DESIGN.md.ts`)
 - `src/pages/[locale]/` and `src/pages/en/`: localized routes (ten locales, default `en` unprefixed per `astro.config.mjs`)
 - `src/components/`: Astro/React components; `src/components/gallery/` holds the gallery workbench (search toolbar, saved layouts, preview switcher, document tabs/outline, card-to-detail view transition) with pure logic in sibling `*.ts` modules and `*.test.ts(x)` tests
 - `src/lib/content/`: build-time catalog scanner for the vendor submodule

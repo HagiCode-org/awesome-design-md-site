@@ -15,7 +15,7 @@
 - **README 与 DESIGN 切换**：详情页中可在条目的 README 与 DESIGN 文档之间切换阅读。
 - **预览主题与宽度**：预览图提供浅色与深色两套，并可在 Fit、Tablet、Mobile 三种宽度之间切换。
 - **打开原始预览**：需要查看原始页面时，可以在新标签页打开该条目的原始预览。
-- **下载 DESIGN 文件**：一键下载 `DESIGN.md`，放进自己的项目，让 AI 助手按这套风格生成界面。
+- **复制或下载 DESIGN 文件**：一键复制或下载 `DESIGN.md`，放进自己的项目，让 AI 助手按这套风格生成界面。
 - **十种界面语言**：界面支持 en-US、zh-CN、zh-Hant、ja-JP、ko-KR、de-DE、fr-FR、es-ES、pt-BR、ru-RU。
 
 ## 使用方式
