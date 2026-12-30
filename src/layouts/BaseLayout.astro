@@ -1,4 +1,5 @@
 ---
+import { DEFAULT_GOOGLE_ANALYTICS_ID, DEFAULT_FIFTY_ONE_LA_ID } from '@hagicode/hagilight-core/analytics-setup';
 import Analytics51LA from '@hagicode/hagilight-core/Analytics51LA';
 import GoogleAnalytics from '@hagicode/hagilight-core/GoogleAnalytics';
 import CookieConsent from '@hagicode/hagilight-core/CookieConsent';
@@ -202,8 +203,8 @@ const pageStructuredData = {
       <Footer consent locale={lang} links={{ siteId: hagilightSiteId }} />
       <CookieConsent providers={['googleAnalytics', 'fiftyOneLa', 'posthog']} locale={lang} />
     </div>
-    <Analytics51LA siteId="L6b88a5yK4h2Xnci" consent={true} />
+    <Analytics51LA siteId={DEFAULT_FIFTY_ONE_LA_ID} consent={true} />
     <PostHog framework="astro" consent={true} />
-    <GoogleAnalytics measurementId="G-EN03FMT2Q4" consent={true} />
+    <GoogleAnalytics measurementId={DEFAULT_GOOGLE_ANALYTICS_ID} consent={true} />
   </body>
 </html>
