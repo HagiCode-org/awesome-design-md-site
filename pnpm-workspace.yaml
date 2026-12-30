@@ -25,6 +25,8 @@ catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
   vite-plus: 1.9.0
 overrides:
+  # Security 2026-12-30: domutils <4.1.0. svgo 4.1.0 still asks for css-select ^6; 7.x is the first on domutils 4.
+  css-select@^6.0.0: ^7.0.0
   vite@*: "catalog:"
   # With autoInstallPeers false, @astrojs/mdx resolved its markdown-satteri peer to 0.4.2. Pin the
   # version that astro itself uses so the lockfile has a single markdown-satteri resolution.
