@@ -11,16 +11,7 @@ const runtime = {
         "galleryCompactLabel": "Gallery",
         "siteRepoLabel": "Site Repo",
         "sourceRepoLabel": "Source Repo",
-        "utilityLabel": "Repository links",
-        "primaryNavigationLabel": "Primary",
-        "languageSwitcherLabel": "Language switcher",
-        "footerCopy": "Static gallery for README, DESIGN, and live preview assets from the upstream source.",
-        "themeLight": "Light",
-        "themeLightCompact": "LT",
-        "themeDark": "Dark",
-        "themeDarkCompact": "DK",
-        "switchToLight": "Switch to light mode",
-        "switchToDark": "Switch to dark mode"
+        "footerCopy": "Static gallery for README, DESIGN, and live preview assets from the upstream source."
       },
       "common": {
         "site": {
@@ -320,16 +311,7 @@ const runtime = {
         "galleryCompactLabel": "画廊",
         "siteRepoLabel": "站点仓库",
         "sourceRepoLabel": "上游仓库",
-        "utilityLabel": "仓库链接",
-        "primaryNavigationLabel": "主导航",
-        "languageSwitcherLabel": "语言切换",
-        "footerCopy": "用于浏览上游 README、DESIGN 与实时预览资源的静态画廊站点。",
-        "themeLight": "浅色",
-        "themeLightCompact": "浅",
-        "themeDark": "深色",
-        "themeDarkCompact": "深",
-        "switchToLight": "切换到浅色模式",
-        "switchToDark": "切换到深色模式"
+        "footerCopy": "用于浏览上游 README、DESIGN 与实时预览资源的静态画廊站点。"
       },
       "common": {
         "site": {
@@ -629,16 +611,7 @@ const runtime = {
         "galleryCompactLabel": "畫廊",
         "siteRepoLabel": "站點倉庫",
         "sourceRepoLabel": "上游倉庫",
-        "utilityLabel": "倉庫連結",
-        "primaryNavigationLabel": "主導覽",
-        "languageSwitcherLabel": "語言切換",
-        "footerCopy": "用於瀏覽上游 README、DESIGN 與即時預覽資源的靜態畫廊站點。",
-        "themeLight": "淺色",
-        "themeLightCompact": "淺",
-        "themeDark": "深色",
-        "themeDarkCompact": "深",
-        "switchToLight": "切換到淺色模式",
-        "switchToDark": "切換到深色模式"
+        "footerCopy": "用於瀏覽上游 README、DESIGN 與即時預覽資源的靜態畫廊站點。"
       },
       "common": {
         "site": {
@@ -938,16 +911,7 @@ const runtime = {
         "galleryCompactLabel": "一覧",
         "siteRepoLabel": "サイトリポジトリ",
         "sourceRepoLabel": "ソースリポジトリ",
-        "utilityLabel": "リポジトリリンク",
-        "primaryNavigationLabel": "メイン",
-        "languageSwitcherLabel": "言語切り替え",
-        "footerCopy": "上流の README、DESIGN、ライブプレビュー素材を閲覧する静的ギャラリーです。",
-        "themeLight": "ライト",
-        "themeLightCompact": "明",
-        "themeDark": "ダーク",
-        "themeDarkCompact": "暗",
-        "switchToLight": "ライトモードに切り替え",
-        "switchToDark": "ダークモードに切り替え"
+        "footerCopy": "上流の README、DESIGN、ライブプレビュー素材を閲覧する静的ギャラリーです。"
       },
       "common": {
         "site": {
@@ -1247,16 +1211,7 @@ const runtime = {
         "galleryCompactLabel": "갤러리",
         "siteRepoLabel": "사이트 저장소",
         "sourceRepoLabel": "소스 저장소",
-        "utilityLabel": "저장소 링크",
-        "primaryNavigationLabel": "기본",
-        "languageSwitcherLabel": "언어 전환",
-        "footerCopy": "상위 README, DESIGN, 라이브 미리보기 자산을 탐색하는 정적 갤러리입니다.",
-        "themeLight": "라이트",
-        "themeLightCompact": "라",
-        "themeDark": "다크",
-        "themeDarkCompact": "다",
-        "switchToLight": "라이트 모드로 전환",
-        "switchToDark": "다크 모드로 전환"
+        "footerCopy": "상위 README, DESIGN, 라이브 미리보기 자산을 탐색하는 정적 갤러리입니다."
       },
       "common": {
         "site": {
@@ -1556,16 +1511,7 @@ const runtime = {
         "galleryCompactLabel": "Galerie",
         "siteRepoLabel": "Website-Repo",
         "sourceRepoLabel": "Quell-Repo",
-        "utilityLabel": "Repository-Links",
-        "primaryNavigationLabel": "Primär",
-        "languageSwitcherLabel": "Sprachauswahl",
-        "footerCopy": "Statische Galerie für README, DESIGN und Live-Vorschau-Assets aus der Upstream-Quelle.",
-        "themeLight": "Hell",
-        "themeLightCompact": "HL",
-        "themeDark": "Dunkel",
-        "themeDarkCompact": "DK",
-        "switchToLight": "In den hellen Modus wechseln",
-        "switchToDark": "In den dunklen Modus wechseln"
+        "footerCopy": "Statische Galerie für README, DESIGN und Live-Vorschau-Assets aus der Upstream-Quelle."
       },
       "common": {
         "site": {
@@ -1865,16 +1811,7 @@ const runtime = {
         "galleryCompactLabel": "Galerie",
         "siteRepoLabel": "Dépôt du site",
         "sourceRepoLabel": "Dépôt source",
-        "utilityLabel": "Liens de dépôt",
-        "primaryNavigationLabel": "Principal",
-        "languageSwitcherLabel": "Sélecteur de langue",
-        "footerCopy": "Galerie statique pour les ressources README, DESIGN et aperçus en direct depuis la source amont.",
-        "themeLight": "Clair",
-        "themeLightCompact": "CL",
-        "themeDark": "Sombre",
-        "themeDarkCompact": "SM",
-        "switchToLight": "Passer au mode clair",
-        "switchToDark": "Passer au mode sombre"
+        "footerCopy": "Galerie statique pour les ressources README, DESIGN et aperçus en direct depuis la source amont."
       },
       "common": {
         "site": {
@@ -2174,16 +2111,7 @@ const runtime = {
         "galleryCompactLabel": "Galería",
         "siteRepoLabel": "Repo del sitio",
         "sourceRepoLabel": "Repo fuente",
-        "utilityLabel": "Enlaces de repositorio",
-        "primaryNavigationLabel": "Principal",
-        "languageSwitcherLabel": "Selector de idioma",
-        "footerCopy": "Galería estática para README, DESIGN y recursos de vista previa en vivo desde la fuente upstream.",
-        "themeLight": "Claro",
-        "themeLightCompact": "CL",
-        "themeDark": "Oscuro",
-        "themeDarkCompact": "OS",
-        "switchToLight": "Cambiar a modo claro",
-        "switchToDark": "Cambiar a modo oscuro"
+        "footerCopy": "Galería estática para README, DESIGN y recursos de vista previa en vivo desde la fuente upstream."
       },
       "common": {
         "site": {
@@ -2483,16 +2411,7 @@ const runtime = {
         "galleryCompactLabel": "Galeria",
         "siteRepoLabel": "Repo do site",
         "sourceRepoLabel": "Repo fonte",
-        "utilityLabel": "Links de repositório",
-        "primaryNavigationLabel": "Principal",
-        "languageSwitcherLabel": "Seletor de idioma",
-        "footerCopy": "Galeria estática para README, DESIGN e assets de preview ao vivo da fonte upstream.",
-        "themeLight": "Claro",
-        "themeLightCompact": "CL",
-        "themeDark": "Escuro",
-        "themeDarkCompact": "ES",
-        "switchToLight": "Alternar para modo claro",
-        "switchToDark": "Alternar para modo escuro"
+        "footerCopy": "Galeria estática para README, DESIGN e assets de preview ao vivo da fonte upstream."
       },
       "common": {
         "site": {
@@ -2792,16 +2711,7 @@ const runtime = {
         "galleryCompactLabel": "Галерея",
         "siteRepoLabel": "Репозиторий сайта",
         "sourceRepoLabel": "Исходный репозиторий",
-        "utilityLabel": "Ссылки репозитория",
-        "primaryNavigationLabel": "Основная навигация",
-        "languageSwitcherLabel": "Переключатель языка",
-        "footerCopy": "Статическая галерея для README, DESIGN и live preview ресурсов из upstream-источника.",
-        "themeLight": "Светлая",
-        "themeLightCompact": "СВ",
-        "themeDark": "Тёмная",
-        "themeDarkCompact": "ТМ",
-        "switchToLight": "Переключить на светлую тему",
-        "switchToDark": "Переключить на тёмную тему"
+        "footerCopy": "Статическая галерея для README, DESIGN и live preview ресурсов из upstream-источника."
       },
       "common": {
         "site": {

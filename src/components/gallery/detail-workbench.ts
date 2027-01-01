@@ -34,7 +34,7 @@ export function isTypingTarget(target: EventTarget | null): boolean {
 export function initializeDetailWorkbench(rootDocument: Document = document): () => void {
   const grid = rootDocument.querySelector<HTMLElement>('[data-detail-grid]')
   const layoutButtons = Array.from(rootDocument.querySelectorAll<HTMLElement>('[data-detail-layout]'))
-  const header = rootDocument.querySelector<HTMLElement>('.site-header')
+  const header = rootDocument.querySelector<HTMLElement>('.hagilight-header')
 
   // Sticky panels sit just under the sticky site header, whose height changes with its wrapping.
   const headerObserver =

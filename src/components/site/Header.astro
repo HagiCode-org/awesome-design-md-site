@@ -1,6 +1,5 @@
 ---
-import ThemeToggle from '@/components/theme/ThemeToggle';
-import { getExternalLinkRel } from '@/lib/link-policy';
+import Header from '@hagicode/hagilight/Header';
 import {
   getLocaleHomePath,
   localeCopy,
@@ -15,117 +14,43 @@ interface Props {
   currentPath?: string;
   brandSubtitle: string;
   languageLinks: LanguageLink[];
+  siteId: string;
 }
 
-const { nav, lang = 'en', currentPath = '/', brandSubtitle, languageLinks } = Astro.props;
-const homeHref = getLocaleHomePath(lang);
-const copy = localeCopy[lang];
-const chromeCopy = copy.chrome;
-const siteName = copy.common.site.name;
-const primaryNav = nav.filter((item) => item.group !== 'repo');
-const repoNav = nav.filter((item) => item.group === 'repo');
+const { nav, lang = 'en', brandSubtitle, languageLinks, siteId } = Astro.props;
+const chromeCopy = localeCopy[lang].chrome;
+const siteName = localeCopy[lang].common.site.name;
+const current = languageLinks.find((item) => item.locale === lang);
+
+// Each language is its own URL, so the shared header renders links and marks the current one.
+const languages = languageLinks.map((item) => ({
+  lang: item.htmlLang,
+  label: item.label,
+  href: item.href,
+  current: item.locale === lang,
+}));
+const navLinks = nav.map((item) => ({
+  href: item.href,
+  label: item.label,
+  external: item.href.startsWith('http'),
+}));
 ---
 
-<header class="site-header">
-  <div class="container shell-panel header-panel">
-    <a class="brand-mark" href={homeHref}>
-      <img class="brand-logo" src="/logo.png" alt="HagiCode" width="32" height="32" />
-      <span class="brand-copy">
-        <strong class="brand-copy-full">{siteName}</strong>
-        <strong class="brand-copy-compact">{chromeCopy.mobileBrandLabel}</strong>
-        <small>{brandSubtitle}</small>
-      </span>
-    </a>
-
-    <nav class="site-nav site-nav-primary" aria-label={chromeCopy.primaryNavigationLabel}>
-      {primaryNav.map((item) => {
-        const active = item.href === currentPath;
-        const external = item.href.startsWith('http');
-
-        return (
-          <a
-            href={item.href}
-            class:list={['site-nav-link', { active }]}
-            target={external ? '_blank' : undefined}
-            rel={external ? getExternalLinkRel(item.href) : undefined}
-          >
-            <span class="site-nav-link-label site-nav-link-label-full">{item.label}</span>
-            <span class="site-nav-link-label site-nav-link-label-compact">
-              {item.shortLabel ?? item.label}
-            </span>
-          </a>
-        );
-      })}
-    </nav>
-
-    <nav class="site-nav site-nav-repo" aria-label={chromeCopy.utilityLabel}>
-      {repoNav.map((item) => (
-        <a href={item.href} class="site-nav-link" target="_blank" rel={getExternalLinkRel(item.href)}>
-          <span class="site-nav-link-label site-nav-link-label-full">{item.label}</span>
-        </a>
-      ))}
-    </nav>
-
-    <div class="header-actions">
-      <div class="language-select-shell">
-        <select
-          class="language-select"
-          name="locale"
-          aria-label={chromeCopy.languageSwitcherLabel}
-          data-language-select
-        >
-          {languageLinks.map((item) => (
-            <option
-              value={item.href}
-              selected={item.locale === lang}
-              lang={item.htmlLang}
-            >
-              {item.label}
-            </option>
-          ))}
-        </select>
-        <span class="language-select-icon" aria-hidden="true">▾</span>
-      </div>
-
-      <ThemeToggle locale={lang} client:load />
-    </div>
-
-    <details class="header-utility">
-      <summary class="header-utility-trigger" aria-label={chromeCopy.utilityLabel}>
-        <span class="header-utility-trigger-label" aria-hidden="true">
-          ≡
-        </span>
-      </summary>
-      <div class="header-utility-surface" aria-label={chromeCopy.utilityLabel}>
-        {repoNav.map((item) => (
-          <a href={item.href} class="site-nav-link header-utility-link" target="_blank" rel={getExternalLinkRel(item.href)}>
-            {item.label}
-          </a>
-        ))}
-      </div>
-    </details>
-  </div>
-</header>
-
-<script is:inline>
-  (() => {
-    document.querySelectorAll('[data-language-select]').forEach((element) => {
-      if (!(element instanceof HTMLSelectElement) || element.dataset.bound === 'true') {
-        return;
-      }
-
-      element.dataset.bound = 'true';
-      element.addEventListener('change', () => {
-        const href = element.value;
-        if (!href) {
-          return;
-        }
-
-        const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-        if (href !== current) {
-          window.location.assign(href);
-        }
-      });
-    });
-  })();
-</script>
+<!-- The shared Hagilight header. Its colours follow this site's tokens (see public/global.css), and the theme key stays
+     adms-theme. The brand keeps the site's logo, and on a phone the compact label, as before. -->
+<Header
+  locale={current?.htmlLang ?? 'en-US'}
+  links={{ siteId }}
+  nav={navLinks}
+  languages={languages}
+  themeToggle={{ storageKey: 'adms-theme', modes: ['light', 'dark'] }}
+>
+  <a slot="brand" class="adms-brand" href={getLocaleHomePath(lang)}>
+    <img class="adms-brand-logo" src="/logo.png" alt="" width="32" height="32" />
+    <span class="adms-brand-copy">
+      <strong class="adms-brand-full">{siteName}</strong>
+      <strong class="adms-brand-compact">{chromeCopy.mobileBrandLabel}</strong>
+      <small>{brandSubtitle}</small>
+    </span>
+  </a>
+</Header>

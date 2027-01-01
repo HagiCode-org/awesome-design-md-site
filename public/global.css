@@ -200,40 +200,28 @@ pre {
   box-shadow: var(--shadow-panel);
 }
 
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  padding: 1rem 0 0;
+/* The shared Hagilight header, mapped to this site's own tokens. The view-transition name keeps it out of the page cross-fade. */
+.hagilight-header {
+  --hagilight-header-bg: var(--panel-solid);
+  --hagilight-header-color: var(--text-main);
+  --hagilight-header-border: var(--line-main);
+  --hagilight-header-accent: var(--accent-primary);
+  --hagilight-header-accent-color: var(--accent-on-primary);
+  --hagilight-header-radius: var(--radius);
+  --hagilight-header-width: var(--site-max-width);
+  view-transition-name: site-header;
 }
 
-.header-panel,
-.footer-panel {
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  border-radius: 8px;
-}
-
-.header-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto auto;
-  align-items: center;
-  background: var(--panel-solid);
-}
-
-.footer-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.brand-mark {
+/* The brand in the shared header: the logo, the site name (the compact label on a phone) and a quieter subtitle. */
+.adms-brand {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: 0;
+  color: inherit;
 }
 
-.brand-logo {
+.adms-brand-logo {
   flex: none;
   width: 32px;
   height: 32px;
@@ -242,18 +230,52 @@ pre {
   background: var(--accent-primary);
 }
 
-.brand-copy {
+.adms-brand-copy {
   display: grid;
   gap: 0.1rem;
+  min-width: 0;
 }
 
-.brand-copy-compact {
+.adms-brand-copy strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.adms-brand-copy small {
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.adms-brand-compact {
   display: none;
 }
 
-.brand-copy strong,
-.site-nav-link,
-.theme-toggle,
+@media (max-width: 35.99rem) {
+  .adms-brand-full {
+    display: none;
+  }
+
+  .adms-brand-compact {
+    display: inline;
+  }
+}
+
+.footer-panel {
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+}
+
+.footer-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .gallery-copy h1,
 .detail-header-copy h1,
 .preview-switcher h2,
@@ -269,51 +291,6 @@ pre {
   font-family: var(--font-display);
 }
 
-.brand-copy strong {
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.brand-copy small {
-  color: var(--text-soft);
-  font-size: 0.78rem;
-}
-
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  justify-content: center;
-}
-
-.site-nav-primary,
-.site-nav-repo,
-.header-actions {
-  justify-self: end;
-}
-
-.site-nav-primary,
-.site-nav-repo {
-  justify-content: flex-end;
-}
-
-.header-actions,
-.language-select-shell {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.header-actions {
-  justify-content: flex-end;
-  flex-wrap: wrap;
-}
-
-.language-link,
-.site-nav-link,
-.theme-toggle,
-.header-utility-trigger,
 .gallery-link-chip,
 .detail-back-link,
 .gallery-clear-button,
@@ -342,10 +319,6 @@ pre {
     opacity 180ms ease;
 }
 
-.site-nav-link,
-.theme-toggle,
-.language-link,
-.header-utility-trigger,
 .gallery-link-chip,
 .detail-back-link,
 .gallery-clear-button,
@@ -359,52 +332,6 @@ pre {
   letter-spacing: 0.12em;
 }
 
-.language-select-shell {
-  position: relative;
-  min-width: clamp(7rem, 10vw, 9.5rem);
-}
-
-.language-select {
-  appearance: none;
-  width: 100%;
-  min-height: 44px;
-  border: 1px solid var(--line-main);
-  border-radius: var(--radius);
-  padding: 0.72rem 2rem 0.72rem 0.9rem;
-  background: transparent;
-  color: var(--text-main);
-  font: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    background-color 180ms ease,
-    color 180ms ease;
-}
-
-.language-select-icon {
-  position: absolute;
-  top: 50%;
-  right: 0.8rem;
-  transform: translateY(-50%);
-  color: var(--text-soft);
-  font-size: 0.78rem;
-  pointer-events: none;
-}
-
-/* The native option list keeps a light system background in both themes, so the text stays dark. */
-.language-select option {
-  color: var(--fx-black);
-}
-
-.site-nav-link:hover,
-.theme-toggle:hover,
-.language-link:hover,
-.header-utility-trigger:hover,
 .gallery-link-chip:hover,
 .detail-back-link:hover,
 .gallery-clear-button:hover,
@@ -418,88 +345,12 @@ pre {
   color: var(--accent-primary);
 }
 
-.language-select:hover,
-.language-select-shell:hover .language-select,
-.language-select-shell:hover .language-select-icon {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-}
-
-.site-nav-link.active,
 .gallery-showcase-nav.is-active,
 .preview-toggle.is-active,
 .detail-tab.is-active {
   background: var(--accent-primary);
   border-color: var(--accent-primary);
   color: var(--accent-on-primary);
-}
-
-.language-link.active {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-}
-
-.theme-toggle {
-  white-space: nowrap;
-}
-
-.theme-toggle-glyph {
-  flex: none;
-  line-height: 1;
-}
-
-.header-utility {
-  position: relative;
-  display: none;
-}
-
-.header-utility[open] {
-  z-index: 3;
-}
-
-.header-utility-trigger {
-  list-style: none;
-  touch-action: manipulation;
-}
-
-.header-utility-trigger::-webkit-details-marker {
-  display: none;
-}
-
-.header-utility-trigger-label {
-  font-size: 1rem;
-  line-height: 1;
-}
-
-.header-utility[open] .header-utility-trigger {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-  background: color-mix(in srgb, var(--accent-primary) 10%, var(--panel-bg));
-}
-
-.header-utility-surface {
-  position: absolute;
-  top: calc(100% + 0.55rem);
-  right: 0;
-  display: grid;
-  gap: 0.5rem;
-  min-width: min(16rem, calc(100vw - (var(--site-gutter) * 2)));
-  padding: 0.75rem;
-  border: 1px solid var(--accent-border);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--panel-bg) 97%, transparent);
-  box-shadow: 0 18px 48px color-mix(in srgb, var(--fx-black) 24%, transparent);
-}
-
-.header-utility-link {
-  width: 100%;
-  justify-content: flex-start;
-}
-
-.site-nav-link-label-compact,
-.language-link-label-compact,
-.theme-toggle-label-compact {
-  display: none;
 }
 
 main {
@@ -1090,12 +941,7 @@ main {
 .detail-back-link:focus-visible,
 .gallery-showcase-nav:focus-visible,
 .gallery-showcase-dot:focus-visible,
-.detail-copy-button:focus-visible,
-.theme-toggle:focus-visible,
-.language-link:focus-visible,
-.language-select:focus-visible,
-.site-nav-link:focus-visible,
-.header-utility-trigger:focus-visible {
+.detail-copy-button:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
 }
@@ -1369,35 +1215,6 @@ main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .header-panel {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    align-items: center;
-  }
-
-  .site-nav-repo {
-    grid-column: 1 / -1;
-    justify-self: stretch;
-    justify-content: flex-start;
-  }
-
-  .language-link,
-  .language-select,
-  .theme-toggle,
-  .site-nav-link,
-  .header-utility-trigger {
-    padding-inline: 0.85rem;
-  }
-
-  .language-link-label-full,
-  .theme-toggle-label-full {
-    display: none;
-  }
-
-  .language-link-label-compact,
-  .theme-toggle-label-compact {
-    display: inline;
-  }
-
   .footer-panel,
   .hero-grid {
     flex-direction: column;
@@ -1439,130 +1256,8 @@ main {
     width: 100%;
   }
 
-  /* Row one: brand, language and theme controls, ≡ menu. Row two: the primary navigation. In one row the brand
-     column collapsed to 0px at 390px and its text ran under the Gallery link. */
-  .header-panel {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 0.55rem;
-    padding: 0.8rem 0.9rem;
-  }
-
-  .header-panel > .brand-mark {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .header-panel > .header-actions {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .header-panel > .header-utility {
-    grid-column: 3;
-    grid-row: 1;
-  }
-
-  .header-panel > .site-nav-primary {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: stretch;
-    justify-content: flex-start;
-  }
-
-  .brand-mark,
-  .header-actions,
-  .language-select-shell,
-  .language-links,
-  .site-nav-primary {
+  .language-links {
     min-width: 0;
-  }
-
-  .brand-mark {
-    gap: 0.5rem;
-  }
-
-  .brand-logo {
-    width: 28px;
-    height: 28px;
-  }
-
-  .brand-copy-full,
-  .brand-copy small,
-  .site-nav-repo,
-  .theme-toggle-label-full {
-    display: none;
-  }
-
-  .brand-copy-compact,
-  .theme-toggle-label-compact {
-    display: inline;
-  }
-
-  .brand-copy strong {
-    font-size: 0.92rem;
-  }
-
-  .header-actions {
-    gap: 0.45rem;
-    flex-wrap: nowrap;
-  }
-
-  /* Language select and theme toggle keep their natural width; at 390px the toggle was 5px narrower than its content. */
-  .header-actions > * {
-    flex: none;
-  }
-
-  .language-select-shell {
-    min-width: 5.35rem;
-  }
-
-  .language-link,
-  .language-select,
-  .theme-toggle,
-  .site-nav-link,
-  .header-utility-trigger {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0.6rem 0.72rem;
-    letter-spacing: 0.08em;
-  }
-
-  /* The select is as wide as its longest option (uppercased Português). At 390px with Inter that pushed the brand
-     text under the select border, so the label is set a little tighter. */
-  .language-select {
-    padding-left: 0.5rem;
-    padding-right: 1.25rem;
-    font-size: 0.8125rem;
-    letter-spacing: 0.02em;
-  }
-
-  .language-select-icon {
-    right: 0.62rem;
-    font-size: 0.72rem;
-  }
-
-  .theme-toggle,
-  .header-utility-trigger {
-    padding-inline: 0.68rem;
-  }
-
-  .site-nav-link-label-full,
-  .language-link-label-full {
-    display: none;
-  }
-
-  .site-nav-link-label-compact,
-  .language-link-label-compact {
-    display: inline;
-  }
-
-  .header-utility {
-    display: block;
-    justify-self: end;
-  }
-
-  .header-utility-surface {
-    width: min(15rem, calc(100vw - (var(--site-gutter) * 2)));
   }
 
   .gallery-copy h1,
@@ -2442,10 +2137,6 @@ kbd {
   @view-transition {
     navigation: auto;
   }
-}
-
-.site-header {
-  view-transition-name: site-header;
 }
 
 ::view-transition-old(root),

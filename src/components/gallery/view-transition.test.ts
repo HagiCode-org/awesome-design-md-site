@@ -27,6 +27,6 @@ describe('card to detail view transition', () => {
   })
 
   it('keeps the site header out of the page cross-fade', () => {
-    expect(stylesheet).toMatch(/\.site-header\s*\{\s*view-transition-name:\s*site-header;/u)
+    expect(stylesheet).toMatch(/\.hagilight-header\s*\{[^}]*view-transition-name:\s*site-header;/u)
   })
 })
